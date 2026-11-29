@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T07:50:11Z",
+ "generated_at": "2026-11-29T08:00:11Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -86,7 +86,7 @@
   {
    "day": "2026-11-29",
    "trips": 41,
-   "reservations": 6,
+   "reservations": 7,
    "trips_by_model": {
     "RENAULT Clio V": 20,
     "RENAULT Arkana": 13,
@@ -95,8 +95,8 @@
     "RENAULT Kangoo": 1
    },
    "avg_available": 486.0,
-   "reads": 502,
-   "coverage_pct": 94.7
+   "reads": 512,
+   "coverage_pct": 94.8
   }
  ],
  "periods": {
