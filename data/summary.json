@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T03:02:56Z",
+ "generated_at": "2026-11-29T03:40:11Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -68,11 +68,11 @@
   },
   {
    "day": "2026-11-28",
-   "trips": 806,
+   "trips": 808,
    "reservations": 129,
    "trips_by_model": {
-    "RENAULT Clio V": 293,
-    "RENAULT Arkana": 257,
+    "RENAULT Clio V": 294,
+    "RENAULT Arkana": 258,
     "DACIA Sandero": 98,
     "RENAULT Master": 91,
     "DACIA Dokker": 50,
@@ -85,38 +85,38 @@
   },
   {
    "day": "2026-11-29",
-   "trips": 18,
+   "trips": 23,
    "reservations": 1,
    "trips_by_model": {
-    "RENAULT Clio V": 9,
-    "RENAULT Arkana": 4,
+    "RENAULT Clio V": 13,
+    "RENAULT Arkana": 5,
     "DACIA Sandero": 4,
     "RENAULT Kangoo": 1
    },
-   "avg_available": 481.0,
-   "reads": 242,
-   "coverage_pct": 100.0
+   "avg_available": 481.4,
+   "reads": 252,
+   "coverage_pct": 90.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 18.0,
-   "avg_available": 481.0,
+   "avg_trips_per_day": 23.0,
+   "avg_available": 481.4,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 9.0,
-    "RENAULT Arkana": 4.0,
+    "RENAULT Clio V": 13.0,
+    "RENAULT Arkana": 5.0,
     "DACIA Sandero": 4.0,
     "RENAULT Kangoo": 1.0
    }
   },
   "tydzien": {
    "days": 5,
-   "avg_trips_per_day": 571.6,
+   "avg_trips_per_day": 572.0,
    "avg_available": 444.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 227.2,
-    "RENAULT Arkana": 191.8,
+    "RENAULT Clio V": 227.4,
+    "RENAULT Arkana": 192.0,
     "DACIA Sandero": 67.2,
     "RENAULT Master": 49.8,
     "DACIA Dokker": 27.4,
@@ -126,11 +126,11 @@
   },
   "miesiac": {
    "days": 5,
-   "avg_trips_per_day": 571.6,
+   "avg_trips_per_day": 572.0,
    "avg_available": 444.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 227.2,
-    "RENAULT Arkana": 191.8,
+    "RENAULT Clio V": 227.4,
+    "RENAULT Arkana": 192.0,
     "DACIA Sandero": 67.2,
     "RENAULT Master": 49.8,
     "DACIA Dokker": 27.4,
