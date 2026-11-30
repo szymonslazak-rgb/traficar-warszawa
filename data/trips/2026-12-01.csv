@@ -1,0 +1,4 @@
+car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
+79742,WE2AL64,RENAULT Clio V,2026-11-30T23:08:44Z,2026-11-30T23:23:44Z,15.0,0.0,29.0,29.0,104,104,rezerwacja,
+70777,KK11830,RENAULT Clio V,2026-11-30T23:01:44Z,2026-11-30T23:25:44Z,24.0,5.4,29.0,29.0,160,160,przejazd,
+79800,WY830XU,RENAULT Clio V,2026-11-30T23:03:44Z,2026-11-30T23:25:44Z,22.0,4.9,66.0,64.0,224,360,przejazd,
