@@ -1,34 +1,34 @@
 {
- "generated_at": "2026-12-01T19:56:50Z",
+ "generated_at": "2026-12-01T20:06:50Z",
  "zone": "Trójmiasto",
  "days": [
   {
    "day": "2026-12-01",
-   "trips": 482,
+   "trips": 490,
    "reservations": 87,
    "trips_by_model": {
-    "RENAULT Clio V": 212,
-    "DACIA Sandero": 123,
-    "RENAULT Arkana": 94,
+    "RENAULT Clio V": 215,
+    "DACIA Sandero": 127,
+    "RENAULT Arkana": 95,
     "RENAULT Master": 29,
     "DACIA Dokker": 11,
     "RENAULT Kangoo": 9,
     "RENAULT Express": 4
    },
-   "avg_available": 311.2,
-   "reads": 485,
-   "coverage_pct": 38.6
+   "avg_available": 312.3,
+   "reads": 495,
+   "coverage_pct": 39.1
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 482.0,
-   "avg_available": 311.2,
+   "avg_trips_per_day": 490.0,
+   "avg_available": 312.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 212.0,
-    "DACIA Sandero": 123.0,
-    "RENAULT Arkana": 94.0,
+    "RENAULT Clio V": 215.0,
+    "DACIA Sandero": 127.0,
+    "RENAULT Arkana": 95.0,
     "RENAULT Master": 29.0,
     "DACIA Dokker": 11.0,
     "RENAULT Kangoo": 9.0,
@@ -37,12 +37,12 @@
   },
   "tydzien": {
    "days": 1,
-   "avg_trips_per_day": 482.0,
-   "avg_available": 311.2,
+   "avg_trips_per_day": 490.0,
+   "avg_available": 312.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 212.0,
-    "DACIA Sandero": 123.0,
-    "RENAULT Arkana": 94.0,
+    "RENAULT Clio V": 215.0,
+    "DACIA Sandero": 127.0,
+    "RENAULT Arkana": 95.0,
     "RENAULT Master": 29.0,
     "DACIA Dokker": 11.0,
     "RENAULT Kangoo": 9.0,
@@ -51,12 +51,12 @@
   },
   "miesiac": {
    "days": 1,
-   "avg_trips_per_day": 482.0,
-   "avg_available": 311.2,
+   "avg_trips_per_day": 490.0,
+   "avg_available": 312.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 212.0,
-    "DACIA Sandero": 123.0,
-    "RENAULT Arkana": 94.0,
+    "RENAULT Clio V": 215.0,
+    "DACIA Sandero": 127.0,
+    "RENAULT Arkana": 95.0,
     "RENAULT Master": 29.0,
     "DACIA Dokker": 11.0,
     "RENAULT Kangoo": 9.0,
