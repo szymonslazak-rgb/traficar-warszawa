@@ -1,3 +1,5 @@
 car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
 75900,KK17226,RENAULT Arkana,2026-12-01T23:13:50Z,2026-12-01T23:14:50Z,1.0,0.0,22.0,22.0,88,88,rezerwacja,
 75900,KK17226,RENAULT Arkana,2026-12-01T23:17:50Z,2026-12-01T23:19:50Z,2.0,0.0,22.0,22.0,88,88,rezerwacja,
+68799,KK08847,DACIA Sandero,2026-12-01T23:18:50Z,2026-12-01T23:49:04Z,30.2,0.0,29.0,29.0,120,120,postoj,
+62296,KR2YH16,RENAULT Clio V,2026-12-01T23:24:04Z,2026-12-01T23:51:04Z,27.0,0.01,27.0,27.0,160,160,postoj,
