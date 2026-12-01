@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T23:22:50Z",
+ "generated_at": "2026-12-01T23:32:04Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -24,8 +24,8 @@
    "trips": 0,
    "reservations": 2,
    "trips_by_model": {},
-   "avg_available": 413.0,
-   "reads": 22,
+   "avg_available": 412.5,
+   "reads": 32,
    "coverage_pct": 100.0
   }
  ],
@@ -33,7 +33,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 0.0,
-   "avg_available": 413.0,
+   "avg_available": 412.5,
    "avg_trips_per_day_by_model": {}
   },
   "tydzien": {
