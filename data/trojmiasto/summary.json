@@ -1,34 +1,34 @@
 {
- "generated_at": "2026-12-01T22:26:50Z",
+ "generated_at": "2026-12-01T22:36:50Z",
  "zone": "Trójmiasto",
  "days": [
   {
    "day": "2026-12-01",
-   "trips": 589,
-   "reservations": 97,
+   "trips": 595,
+   "reservations": 98,
    "trips_by_model": {
-    "RENAULT Clio V": 255,
-    "DACIA Sandero": 155,
-    "RENAULT Arkana": 116,
+    "RENAULT Clio V": 256,
+    "DACIA Sandero": 156,
+    "RENAULT Arkana": 120,
     "RENAULT Master": 31,
     "DACIA Dokker": 15,
     "RENAULT Kangoo": 13,
     "RENAULT Express": 4
    },
-   "avg_available": 330.1,
-   "reads": 635,
-   "coverage_pct": 45.2
+   "avg_available": 331.2,
+   "reads": 645,
+   "coverage_pct": 45.6
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 589.0,
-   "avg_available": 330.1,
+   "avg_trips_per_day": 595.0,
+   "avg_available": 331.2,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 255.0,
-    "DACIA Sandero": 155.0,
-    "RENAULT Arkana": 116.0,
+    "RENAULT Clio V": 256.0,
+    "DACIA Sandero": 156.0,
+    "RENAULT Arkana": 120.0,
     "RENAULT Master": 31.0,
     "DACIA Dokker": 15.0,
     "RENAULT Kangoo": 13.0,
@@ -37,12 +37,12 @@
   },
   "tydzien": {
    "days": 1,
-   "avg_trips_per_day": 589.0,
-   "avg_available": 330.1,
+   "avg_trips_per_day": 595.0,
+   "avg_available": 331.2,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 255.0,
-    "DACIA Sandero": 155.0,
-    "RENAULT Arkana": 116.0,
+    "RENAULT Clio V": 256.0,
+    "DACIA Sandero": 156.0,
+    "RENAULT Arkana": 120.0,
     "RENAULT Master": 31.0,
     "DACIA Dokker": 15.0,
     "RENAULT Kangoo": 13.0,
@@ -51,12 +51,12 @@
   },
   "miesiac": {
    "days": 1,
-   "avg_trips_per_day": 589.0,
-   "avg_available": 330.1,
+   "avg_trips_per_day": 595.0,
+   "avg_available": 331.2,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 255.0,
-    "DACIA Sandero": 155.0,
-    "RENAULT Arkana": 116.0,
+    "RENAULT Clio V": 256.0,
+    "DACIA Sandero": 156.0,
+    "RENAULT Arkana": 120.0,
     "RENAULT Master": 31.0,
     "DACIA Dokker": 15.0,
     "RENAULT Kangoo": 13.0,
