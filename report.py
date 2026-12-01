@@ -1,7 +1,7 @@
-"""Builds the offline report: one self-contained HTML page with three tables.
+"""Builds the offline report: one self-contained HTML page per language.
 
-Everything the page shows is computed from the files under data/ plus the Bolt numbers in
-data/bolt.json. The page embeds the per-day numbers as JSON and recalculates the tables in the
+Everything the pages show is computed from the files under data/ plus the Bolt numbers in
+data/bolt.json. Each page embeds the per-day numbers as JSON and recalculates the tables in the
 browser when the viewer picks another period, so it needs no server.
 """
 
@@ -23,6 +23,7 @@ SERVICE_PER_DAY = 30
 # both companies before it stay in data/ but are left out of the comparison.
 COMPARE_FROM = datetime(2026, 11, 26, 10, 15, tzinfo=WARSAW)
 TEMPLATE = Path(__file__).with_name("report_template.html")
+LANGUAGES = {"pl": "index.html", "en": "en/index.html"}
 
 
 def is_order(trip: dict) -> bool:
@@ -175,13 +176,16 @@ def build_data(root: Path, bolt: dict, now: datetime) -> dict:
     }
 
 
-def render(data: dict) -> str:
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+def render(data: dict, lang: str = "pl") -> str:
+    payload = json.dumps(dict(data, lang=lang), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return TEMPLATE.read_text("utf-8").replace("__DATA__", payload)
 
 
 def write_report(root: Path, out: Path, bolt: dict, now: datetime) -> None:
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_suffix(".tmp")
-    tmp.write_text(render(build_data(root, bolt, now)), "utf-8")
-    tmp.replace(out)
+    data = build_data(root, bolt, now)
+    for lang, relative in LANGUAGES.items():
+        path = out.parent / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(render(data, lang), "utf-8")
+        tmp.replace(path)
