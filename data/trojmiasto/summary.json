@@ -1,34 +1,34 @@
 {
- "generated_at": "2026-12-01T15:31:40Z",
+ "generated_at": "2026-12-01T15:41:40Z",
  "zone": "Trójmiasto",
  "days": [
   {
    "day": "2026-12-01",
-   "trips": 148,
-   "reservations": 38,
+   "trips": 158,
+   "reservations": 40,
    "trips_by_model": {
-    "RENAULT Clio V": 70,
-    "DACIA Sandero": 38,
-    "RENAULT Arkana": 26,
+    "RENAULT Clio V": 75,
+    "DACIA Sandero": 39,
+    "RENAULT Arkana": 30,
     "RENAULT Master": 8,
     "RENAULT Express": 2,
     "DACIA Dokker": 2,
     "RENAULT Kangoo": 2
    },
-   "avg_available": 317.4,
-   "reads": 220,
-   "coverage_pct": 22.2
+   "avg_available": 316.3,
+   "reads": 230,
+   "coverage_pct": 23.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 148.0,
-   "avg_available": 317.4,
+   "avg_trips_per_day": 158.0,
+   "avg_available": 316.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 70.0,
-    "DACIA Sandero": 38.0,
-    "RENAULT Arkana": 26.0,
+    "RENAULT Clio V": 75.0,
+    "DACIA Sandero": 39.0,
+    "RENAULT Arkana": 30.0,
     "RENAULT Master": 8.0,
     "RENAULT Express": 2.0,
     "DACIA Dokker": 2.0,
@@ -37,12 +37,12 @@
   },
   "tydzien": {
    "days": 1,
-   "avg_trips_per_day": 148.0,
-   "avg_available": 317.4,
+   "avg_trips_per_day": 158.0,
+   "avg_available": 316.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 70.0,
-    "DACIA Sandero": 38.0,
-    "RENAULT Arkana": 26.0,
+    "RENAULT Clio V": 75.0,
+    "DACIA Sandero": 39.0,
+    "RENAULT Arkana": 30.0,
     "RENAULT Master": 8.0,
     "RENAULT Express": 2.0,
     "DACIA Dokker": 2.0,
@@ -51,12 +51,12 @@
   },
   "miesiac": {
    "days": 1,
-   "avg_trips_per_day": 148.0,
-   "avg_available": 317.4,
+   "avg_trips_per_day": 158.0,
+   "avg_available": 316.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 70.0,
-    "DACIA Sandero": 38.0,
-    "RENAULT Arkana": 26.0,
+    "RENAULT Clio V": 75.0,
+    "DACIA Sandero": 39.0,
+    "RENAULT Arkana": 30.0,
     "RENAULT Master": 8.0,
     "RENAULT Express": 2.0,
     "DACIA Dokker": 2.0,
