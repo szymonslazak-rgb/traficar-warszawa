@@ -1,4 +1,4 @@
-"""Reads the Traficar map for Warsaw every minute and infers rentals.
+"""Reads the Traficar map for Warsaw and Tri-City every minute and infers rentals.
 
 The map lists only free cars. A car that drops off the map is booked; it counts as
 a trip only when it comes back at least 5 minutes later somewhere else. Everything is
@@ -25,10 +25,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from bolt import BoltData
-from report import ORDER_MIN_KM, ORDER_MIN_MINUTES, is_order, write_report
+from report import ORDER_MIN_KM, ORDER_MIN_MINUTES, TROJMIASTO_DIR, is_order, write_report
 
 API = "https://fioletowe.live/api/v1"
 ZONE_ID = 2
+TROJMIASTO_ZONE_ID = 5
 WARSAW = ZoneInfo("Europe/Warsaw")
 USER_AGENT = "Mozilla/5.0 (compatible; traficar-warszawa/1.0)"
 
@@ -91,14 +92,14 @@ def get_json(path: str) -> dict:
         return json.load(response)
 
 
-def fetch_cars(carsharing_models: set[int]) -> list[dict]:
-    """Free cars in Warsaw. Scooters and anything that is not a carsharing car are dropped."""
-    body = get_json(f"/cars?zoneId={ZONE_ID}")
+def fetch_cars(carsharing_models: set[int], zone_id: int = ZONE_ID) -> list[dict]:
+    """Free cars in one city. Scooters and anything that is not a carsharing car are dropped."""
+    body = get_json(f"/cars?zoneId={zone_id}")
     cars = body.get("cars") or []
     unique: dict[int, dict] = {}
     for car in cars:
         if (
-            car.get("zoneId") == ZONE_ID
+            car.get("zoneId") == zone_id
             and car.get("available", True)
             and int(car["modelId"]) in carsharing_models
         ):
@@ -276,8 +277,9 @@ class Detector:
 
 
 class Store:
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, zone: str = "Warszawa") -> None:
         self.root = root
+        self.zone = zone
         self.state_path = root / "state.json"
         (root / "trips").mkdir(parents=True, exist_ok=True)
         (root / "reads").mkdir(parents=True, exist_ok=True)
@@ -346,7 +348,7 @@ class Store:
                 "coverage_pct": round(min(100.0, 100 * len(ok_reads) / expected), 1),
             })
 
-        summary = {"generated_at": iso(now), "zone": "Warszawa", "days": days,
+        summary = {"generated_at": iso(now), "zone": self.zone, "days": days,
                    "periods": self._periods(days, today.isoformat())}
         (self.root / "summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=1), "utf-8"
@@ -410,6 +412,41 @@ def git_push(paths: list[str], message: str) -> None:
     print(f"git push nie powiodl sie ({error}), sprobuje przy nastepnym zapisie", file=sys.stderr)
 
 
+@dataclass
+class City:
+    name: str
+    zone_id: int
+    store: Store
+    detector: Detector
+    registry: Registry
+
+
+def open_city(name: str, zone_id: int, root: Path) -> City:
+    store = Store(root, name)
+    return City(name, zone_id, store, store.load_detector(), Registry(root / "cars.json"))
+
+
+def read_city(city: City, at: datetime, models: dict[int, dict], models_error: Exception | None) -> None:
+    """One map read for one city. A failure here never touches the other city."""
+    try:
+        if models_error is not None:
+            raise models_error
+        cars = fetch_cars(carsharing_ids(models), city.zone_id)
+        if not cars and len(city.detector.available) > 3:
+            raise RuntimeError("mapa zwrocila pusta liste")
+        names = {mid: meta["name"] for mid, meta in models.items()}
+        trips = city.detector.step(at, cars, names)
+        city.registry.observe(at, cars, models)
+        city.store.add_trips(trips)
+        city.store.add_read(at, len(cars), True)
+        counted = sum(1 for t in trips if is_order(t))
+        print(f"{at.astimezone(WARSAW):%H:%M:%S} {city.name} wolne={len(cars)} "
+              f"przejazdy={counted} poza_mapa={len(city.detector.missing)}", flush=True)
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, RuntimeError) as error:
+        city.store.add_read(at, 0, False)
+        print(f"{at.astimezone(WARSAW):%H:%M:%S} {city.name} blad odczytu: {error}", file=sys.stderr, flush=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--minutes", type=float, default=345, help="jak dlugo czytac mape")
@@ -420,10 +457,10 @@ def main() -> int:
     parser.add_argument("--git", action="store_true", help="commit i push danych")
     args = parser.parse_args()
 
-    store = Store(Path(args.data))
-    detector = store.load_detector()
-    registry = Registry(Path(args.data) / "cars.json")
-    bolt = BoltData(Path(args.data) / "bolt.json")
+    data_root = Path(args.data)
+    warsaw = open_city("Warszawa", ZONE_ID, data_root)
+    cities = [warsaw, open_city("Trójmiasto", TROJMIASTO_ZONE_ID, data_root / TROJMIASTO_DIR)]
+    bolt = BoltData(data_root / "bolt.json")
     models: dict[int, dict] = {}
     deadline = time.monotonic() + args.minutes * 60
     stopping = False
@@ -436,13 +473,14 @@ def main() -> int:
     signal.signal(signal.SIGINT, stop)
 
     def flush(now: datetime) -> None:
-        store.save_detector(detector)
-        registry.save()
+        for city in cities:
+            city.store.save_detector(city.detector)
+            city.registry.save()
         bolt.save()
-        summary = store.write_summary(now)
-        today = summary["periods"].get("doba") or {}
+        summaries = {city.name: city.store.write_summary(now) for city in cities}
+        today = summaries[warsaw.name]["periods"].get("doba") or {}
         try:
-            write_report(Path(args.data), Path(args.report), bolt.snapshot(), now)
+            write_report(data_root, Path(args.report), bolt.snapshot(), now)
         except (OSError, ValueError, KeyError) as error:
             print(f"nie udalo sie zbudowac strony: {error}", file=sys.stderr, flush=True)
         if args.git:
@@ -453,23 +491,14 @@ def main() -> int:
     while not stopping and time.monotonic() < deadline:
         started = time.monotonic()
         now = datetime.now(timezone.utc)
-        try:
-            if not models:
+        models_error: Exception | None = None
+        if not models:
+            try:
                 models = fetch_models()
-            cars = fetch_cars(carsharing_ids(models))
-            if not cars and len(detector.available) > 3:
-                raise RuntimeError("mapa zwrocila pusta liste")
-            names = {mid: meta["name"] for mid, meta in models.items()}
-            trips = detector.step(now, cars, names)
-            registry.observe(now, cars, models)
-            store.add_trips(trips)
-            store.add_read(now, len(cars), True)
-            counted = sum(1 for t in trips if is_order(t))
-            print(f"{now.astimezone(WARSAW):%H:%M:%S} wolne={len(cars)} "
-                  f"przejazdy={counted} poza_mapa={len(detector.missing)}", flush=True)
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, RuntimeError) as error:
-            store.add_read(now, 0, False)
-            print(f"{now.astimezone(WARSAW):%H:%M:%S} blad odczytu: {error}", file=sys.stderr, flush=True)
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
+                models_error = error
+        for city in cities:
+            read_city(city, now, models, models_error)
 
         bolt.poke(now)
         reads += 1
