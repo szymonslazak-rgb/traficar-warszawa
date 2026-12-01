@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T04:52:01Z",
+ "generated_at": "2026-12-01T05:02:01Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -126,7 +126,7 @@
     "RENAULT Master": 1
    },
    "avg_available": 454.9,
-   "reads": 352,
+   "reads": 362,
    "coverage_pct": 100.0
   }
  ],
