@@ -22,6 +22,9 @@ SERVICE_PER_DAY = 30
 # Collection has run without gaps under the current counting rule since this moment. Orders of
 # both companies before it stay in data/ but are left out of the comparison.
 COMPARE_FROM = datetime(2026, 11, 26, 10, 15, tzinfo=WARSAW)
+# Tri-City is tracked from the day collection starts there. Its files live in data/trojmiasto/.
+TROJMIASTO_DIR = "trojmiasto"
+TROJMIASTO_FROM = datetime(2026, 12, 1, 0, 0, tzinfo=WARSAW)
 TEMPLATE = Path(__file__).with_name("report_template.html")
 LANGUAGES = {"pl": "index.html", "en": "en/index.html"}
 
@@ -93,9 +96,10 @@ def _day_files(root: Path, folder: str) -> set[str]:
     return {p.stem for p in (root / folder).glob("*.csv")}
 
 
-def build_data(root: Path, bolt: dict, now: datetime) -> dict:
+def build_data(root: Path, bolt: dict, now: datetime, compare_from: datetime | None = None) -> dict:
+    compare_from = compare_from or COMPARE_FROM
     today = now.astimezone(WARSAW).date().isoformat()
-    pending = pending_orders(root, now, COMPARE_FROM)
+    pending = pending_orders(root, now, compare_from)
     days = sorted(_day_files(root, "reads") | _day_files(root, "trips") | {p["day"] for p in pending})
 
     first_read: datetime | None = None
@@ -106,13 +110,13 @@ def build_data(root: Path, bolt: dict, now: datetime) -> dict:
             break
 
     start_day = None
-    count_from = COMPARE_FROM
+    count_from = compare_from
     if first_read is not None:
         local = first_read.astimezone(WARSAW)
         midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
         if local - midnight > timedelta(minutes=10):
             midnight += timedelta(days=1)
-        count_from = max(midnight, COMPARE_FROM)
+        count_from = max(midnight, compare_from)
         start_day = count_from.astimezone(WARSAW).date().isoformat()
 
     out_days = []
@@ -176,13 +180,23 @@ def build_data(root: Path, bolt: dict, now: datetime) -> dict:
     }
 
 
+def build_site(root: Path, bolt: dict, now: datetime) -> dict:
+    """Warsaw alone as before, or both cities once collection has started in Tri-City."""
+    warsaw = build_data(root, bolt, now)
+    if not (root / TROJMIASTO_DIR).is_dir():
+        return warsaw
+    trojmiasto = build_data(root / TROJMIASTO_DIR, {}, now, TROJMIASTO_FROM)
+    trojmiasto["bolt_active"] = False
+    return {"default": "warszawa", "cities": {"warszawa": warsaw, "trojmiasto": trojmiasto}}
+
+
 def render(data: dict, lang: str = "pl") -> str:
     payload = json.dumps(dict(data, lang=lang), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return TEMPLATE.read_text("utf-8").replace("__DATA__", payload)
 
 
 def write_report(root: Path, out: Path, bolt: dict, now: datetime) -> None:
-    data = build_data(root, bolt, now)
+    data = build_site(root, bolt, now)
     for lang, relative in LANGUAGES.items():
         path = out.parent / relative
         path.parent.mkdir(parents=True, exist_ok=True)
