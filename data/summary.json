@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T23:33:00Z",
+ "generated_at": "2026-12-02T23:43:00Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -155,8 +155,8 @@
    "trips": 0,
    "reservations": 0,
    "trips_by_model": {},
-   "avg_available": 433.4,
-   "reads": 34,
+   "avg_available": 433.7,
+   "reads": 44,
    "coverage_pct": 100.0
   }
  ],
@@ -164,7 +164,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 0.0,
-   "avg_available": 433.4,
+   "avg_available": 433.7,
    "avg_trips_per_day_by_model": {}
   },
   "tydzien": {
