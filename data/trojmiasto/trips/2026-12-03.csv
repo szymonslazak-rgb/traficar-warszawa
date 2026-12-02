@@ -1,0 +1,4 @@
+car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
+61873,WE6F307,RENAULT Master,2026-12-02T23:16:00Z,2026-12-02T23:26:00Z,10.0,0.0,63.0,63.0,408,566,rezerwacja,
+78745,WE1AX62,RENAULT Arkana,2026-12-02T23:17:00Z,2026-12-02T23:28:00Z,11.0,0.02,77.0,77.0,312,312,rezerwacja,
+61486,KK50725,RENAULT Clio V,2026-12-02T23:14:00Z,2026-12-02T23:29:00Z,15.0,0.01,91.0,91.0,312,312,rezerwacja,
