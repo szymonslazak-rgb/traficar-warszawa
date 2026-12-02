@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T05:17:22Z",
+ "generated_at": "2026-12-02T05:27:22Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -144,7 +144,7 @@
     "RENAULT Kangoo": 1
    },
    "avg_available": 447.7,
-   "reads": 376,
+   "reads": 386,
    "coverage_pct": 99.7
   }
  ],
