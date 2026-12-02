@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:07:22Z",
+ "generated_at": "2026-12-02T10:17:22Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -21,30 +21,30 @@
   },
   {
    "day": "2026-12-02",
-   "trips": 218,
-   "reservations": 37,
+   "trips": 225,
+   "reservations": 42,
    "trips_by_model": {
-    "RENAULT Clio V": 101,
-    "DACIA Sandero": 65,
-    "RENAULT Arkana": 36,
-    "RENAULT Master": 14,
+    "RENAULT Clio V": 104,
+    "DACIA Sandero": 67,
+    "RENAULT Arkana": 37,
+    "RENAULT Master": 15,
     "DACIA Dokker": 2
    },
-   "avg_available": 394.7,
-   "reads": 666,
+   "avg_available": 393.8,
+   "reads": 676,
    "coverage_pct": 99.9
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 218.0,
-   "avg_available": 394.7,
+   "avg_trips_per_day": 225.0,
+   "avg_available": 393.8,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 101.0,
-    "DACIA Sandero": 65.0,
-    "RENAULT Arkana": 36.0,
-    "RENAULT Master": 14.0,
+    "RENAULT Clio V": 104.0,
+    "DACIA Sandero": 67.0,
+    "RENAULT Arkana": 37.0,
+    "RENAULT Master": 15.0,
     "DACIA Dokker": 2.0
    }
   },
