@@ -1,0 +1,2 @@
+car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
+66629,KK55187,DACIA Sandero,2026-12-03T23:00:52Z,2026-12-03T23:18:52Z,18.0,6.77,71.0,69.0,288,437,przejazd,
