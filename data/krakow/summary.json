@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T22:08:41Z",
+ "generated_at": "2026-12-03T22:18:41Z",
  "zone": "Kraków",
  "days": [
   {
@@ -14,16 +14,16 @@
     "RENAULT Master": 4,
     "RENAULT Kangoo": 2
    },
-   "avg_available": 216.6,
-   "reads": 330,
-   "coverage_pct": 23.8
+   "avg_available": 217.3,
+   "reads": 340,
+   "coverage_pct": 24.3
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
    "avg_trips_per_day": 94.0,
-   "avg_available": 216.6,
+   "avg_available": 217.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 40.0,
     "RENAULT Arkana": 27.0,
@@ -36,7 +36,7 @@
   "tydzien": {
    "days": 1,
    "avg_trips_per_day": 94.0,
-   "avg_available": 216.6,
+   "avg_available": 217.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 40.0,
     "RENAULT Arkana": 27.0,
@@ -49,7 +49,7 @@
   "miesiac": {
    "days": 1,
    "avg_trips_per_day": 94.0,
-   "avg_available": 216.6,
+   "avg_available": 217.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 40.0,
     "RENAULT Arkana": 27.0,
