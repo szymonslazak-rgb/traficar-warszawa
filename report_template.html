@@ -79,12 +79,15 @@ var STRINGS = {
   pl: {
     locale: "pl-PL",
     titleSuffix: "flota i zamówienia",
-    h1City: { warszawa: "Trafficar i Bolt w Warszawie", trojmiasto: "Trafficar w Trójmieście" },
+    h1City: { warszawa: "Trafficar i Bolt w Warszawie", trojmiasto: "Trafficar w Trójmieście", krakow: "Trafficar w Krakowie", poznan: "Trafficar w Poznaniu", wroclaw: "Trafficar we Wrocławiu" },
     switchLabel: "English",
     dash: "—",
     cityNames: {
       warszawa: { name: "Warszawa", sub: "Traficar i Bolt", subNoBolt: "Traficar i Bolt" },
-      trojmiasto: { name: "Trójmiasto", sub: "Traficar i Bolt", subNoBolt: "Tylko Traficar, Bolt jeszcze tu nie działa" }
+      trojmiasto: { name: "Trójmiasto", sub: "Traficar i Bolt", subNoBolt: "Tylko Traficar, Bolt jeszcze tu nie działa" },
+      krakow: { name: "Kraków", sub: "Traficar i Bolt", subNoBolt: "Tylko Traficar, Bolt jeszcze tu nie działa" },
+      poznan: { name: "Poznań", sub: "Traficar i Bolt", subNoBolt: "Tylko Traficar, Bolt jeszcze tu nie działa" },
+      wroclaw: { name: "Wrocław", sub: "Traficar i Bolt", subNoBolt: "Tylko Traficar, Bolt jeszcze tu nie działa" }
     },
     boltNotActive: "Bolt jeszcze tu nie działa, więc ta część pokazuje tylko Traficara.",
     scopeAll: "Okres dla wszystkich tabel",
@@ -131,12 +134,15 @@ var STRINGS = {
   en: {
     locale: "en-GB",
     titleSuffix: "fleet and orders",
-    h1City: { warszawa: "Trafficar and Bolt in Warsaw", trojmiasto: "Trafficar in the Tri-City" },
+    h1City: { warszawa: "Trafficar and Bolt in Warsaw", trojmiasto: "Trafficar in the Tri-City", krakow: "Trafficar in Krakow", poznan: "Trafficar in Poznan", wroclaw: "Trafficar in Wroclaw" },
     switchLabel: "Polski",
     dash: "—",
     cityNames: {
       warszawa: { name: "Warsaw", sub: "Traficar and Bolt", subNoBolt: "Traficar and Bolt" },
-      trojmiasto: { name: "Tri-City", sub: "Traficar and Bolt", subNoBolt: "Traficar only, Bolt is not active here yet" }
+      trojmiasto: { name: "Tri-City", sub: "Traficar and Bolt", subNoBolt: "Traficar only, Bolt is not active here yet" },
+      krakow: { name: "Krakow", sub: "Traficar and Bolt", subNoBolt: "Traficar only, Bolt is not active here yet" },
+      poznan: { name: "Poznan", sub: "Traficar and Bolt", subNoBolt: "Traficar only, Bolt is not active here yet" },
+      wroclaw: { name: "Wroclaw", sub: "Traficar and Bolt", subNoBolt: "Traficar only, Bolt is not active here yet" }
     },
     boltNotActive: "Bolt is not active here yet, so this section shows Traficar only.",
     scopeAll: "Period for all tables",
@@ -359,8 +365,9 @@ function createCalc(D) {
   var T = STRINGS[LANG];
   var LOC = T.locale;
   var CITY_DATA = RAW.cities || { warszawa: RAW };
-  var CITY_ORDER = ["warszawa", "trojmiasto"].filter(function (id) { return CITY_DATA[id]; })
-    .concat(Object.keys(CITY_DATA).filter(function (id) { return id !== "warszawa" && id !== "trojmiasto"; }));
+  var KNOWN_CITIES = ["warszawa", "krakow", "wroclaw", "poznan", "trojmiasto"];
+  var CITY_ORDER = KNOWN_CITIES.filter(function (id) { return CITY_DATA[id]; })
+    .concat(Object.keys(CITY_DATA).filter(function (id) { return KNOWN_CITIES.indexOf(id) < 0; }));
   var CITY = CITY_DATA[RAW.default] ? RAW.default : CITY_ORDER[0];
   var D, calc, presets;
 
