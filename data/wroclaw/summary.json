@@ -1,45 +1,45 @@
 {
- "generated_at": "2026-12-03T17:38:41Z",
+ "generated_at": "2026-12-03T17:48:41Z",
  "zone": "Wrocław",
  "days": [
   {
    "day": "2026-12-03",
-   "trips": 4,
+   "trips": 5,
    "reservations": 1,
    "trips_by_model": {
-    "RENAULT Arkana": 3,
+    "RENAULT Arkana": 4,
     "RENAULT Clio V": 1
    },
-   "avg_available": 73.4,
-   "reads": 60,
-   "coverage_pct": 5.4
+   "avg_available": 73.6,
+   "reads": 70,
+   "coverage_pct": 6.2
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 4.0,
-   "avg_available": 73.4,
+   "avg_trips_per_day": 5.0,
+   "avg_available": 73.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Arkana": 3.0,
+    "RENAULT Arkana": 4.0,
     "RENAULT Clio V": 1.0
    }
   },
   "tydzien": {
    "days": 1,
-   "avg_trips_per_day": 4.0,
-   "avg_available": 73.4,
+   "avg_trips_per_day": 5.0,
+   "avg_available": 73.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Arkana": 3.0,
+    "RENAULT Arkana": 4.0,
     "RENAULT Clio V": 1.0
    }
   },
   "miesiac": {
    "days": 1,
-   "avg_trips_per_day": 4.0,
-   "avg_available": 73.4,
+   "avg_trips_per_day": 5.0,
+   "avg_available": 73.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Arkana": 3.0,
+    "RENAULT Arkana": 4.0,
     "RENAULT Clio V": 1.0
    }
   }
