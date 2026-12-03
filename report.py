@@ -22,9 +22,17 @@ SERVICE_PER_DAY = 30
 # Collection has run without gaps under the current counting rule since this moment. Orders of
 # both companies before it stay in data/ but are left out of the comparison.
 COMPARE_FROM = datetime(2026, 11, 26, 10, 15, tzinfo=WARSAW)
-# Tri-City is tracked from the day collection starts there. Its files live in data/trojmiasto/.
+# Traficar-only cities are tracked from the day collection starts there. Each lives in data/<folder>/.
+# The zone id is the one fioletowe.live uses for the city's map.
 TROJMIASTO_DIR = "trojmiasto"
 TROJMIASTO_FROM = datetime(2026, 12, 1, 0, 0, tzinfo=WARSAW)
+EXTRA_CITIES = (
+    # id, name, folder, zone id, tracked from
+    ("trojmiasto", "Trójmiasto", TROJMIASTO_DIR, 5, TROJMIASTO_FROM),
+    ("krakow", "Kraków", "krakow", 1, datetime(2026, 12, 3, 0, 0, tzinfo=WARSAW)),
+    ("poznan", "Poznań", "poznan", 4, datetime(2026, 12, 3, 0, 0, tzinfo=WARSAW)),
+    ("wroclaw", "Wrocław", "wroclaw", 3, datetime(2026, 12, 3, 0, 0, tzinfo=WARSAW)),
+)
 TEMPLATE = Path(__file__).with_name("report_template.html")
 LANGUAGES = {"pl": "index.html", "en": "en/index.html"}
 
@@ -181,13 +189,17 @@ def build_data(root: Path, bolt: dict, now: datetime, compare_from: datetime | N
 
 
 def build_site(root: Path, bolt: dict, now: datetime) -> dict:
-    """Warsaw alone as before, or both cities once collection has started in Tri-City."""
+    """Warsaw alone as before, plus every other city that already has a data folder."""
     warsaw = build_data(root, bolt, now)
-    if not (root / TROJMIASTO_DIR).is_dir():
+    cities = {"warszawa": warsaw}
+    for city_id, _name, folder, _zone, tracked_from in EXTRA_CITIES:
+        if (root / folder).is_dir():
+            data = build_data(root / folder, {}, now, tracked_from)
+            data["bolt_active"] = False
+            cities[city_id] = data
+    if len(cities) == 1:
         return warsaw
-    trojmiasto = build_data(root / TROJMIASTO_DIR, {}, now, TROJMIASTO_FROM)
-    trojmiasto["bolt_active"] = False
-    return {"default": "warszawa", "cities": {"warszawa": warsaw, "trojmiasto": trojmiasto}}
+    return {"default": "warszawa", "cities": cities}
 
 
 def render(data: dict, lang: str = "pl") -> str:
