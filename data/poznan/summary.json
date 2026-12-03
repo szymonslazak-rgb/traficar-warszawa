@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:48:41Z",
+ "generated_at": "2026-12-03T20:58:41Z",
  "zone": "Poznań",
  "days": [
   {
@@ -14,16 +14,16 @@
     "DACIA Dokker": 1,
     "RENAULT Kangoo": 1
    },
-   "avg_available": 67.8,
-   "reads": 250,
-   "coverage_pct": 19.1
+   "avg_available": 68.3,
+   "reads": 260,
+   "coverage_pct": 19.7
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
    "avg_trips_per_day": 35.0,
-   "avg_available": 67.8,
+   "avg_available": 68.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 15.0,
     "RENAULT Arkana": 8.0,
@@ -36,7 +36,7 @@
   "tydzien": {
    "days": 1,
    "avg_trips_per_day": 35.0,
-   "avg_available": 67.8,
+   "avg_available": 68.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 15.0,
     "RENAULT Arkana": 8.0,
@@ -49,7 +49,7 @@
   "miesiac": {
    "days": 1,
    "avg_trips_per_day": 35.0,
-   "avg_available": 67.8,
+   "avg_available": 68.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 15.0,
     "RENAULT Arkana": 8.0,
