@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T07:48:26Z",
+ "generated_at": "2026-12-03T07:58:26Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -161,8 +161,8 @@
     "RENAULT Master": 2,
     "RENAULT Kangoo": 1
    },
-   "avg_available": 437.1,
-   "reads": 529,
+   "avg_available": 436.9,
+   "reads": 539,
    "coverage_pct": 100.0
   }
  ],
@@ -170,7 +170,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 54.0,
-   "avg_available": 437.1,
+   "avg_available": 436.9,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 21.0,
     "RENAULT Arkana": 20.0,
