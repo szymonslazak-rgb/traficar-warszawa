@@ -1,35 +1,43 @@
 {
- "generated_at": "2026-12-03T16:48:41Z",
+ "generated_at": "2026-12-03T16:58:41Z",
  "zone": "Wrocław",
  "days": [
   {
    "day": "2026-12-03",
-   "trips": 0,
-   "reservations": 0,
-   "trips_by_model": {},
-   "avg_available": 73.2,
-   "reads": 10,
-   "coverage_pct": 0.9
+   "trips": 1,
+   "reservations": 1,
+   "trips_by_model": {
+    "RENAULT Arkana": 1
+   },
+   "avg_available": 73.5,
+   "reads": 20,
+   "coverage_pct": 1.9
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 0.0,
-   "avg_available": 73.2,
-   "avg_trips_per_day_by_model": {}
+   "avg_trips_per_day": 1.0,
+   "avg_available": 73.5,
+   "avg_trips_per_day_by_model": {
+    "RENAULT Arkana": 1.0
+   }
   },
   "tydzien": {
    "days": 1,
-   "avg_trips_per_day": 0.0,
-   "avg_available": 73.2,
-   "avg_trips_per_day_by_model": {}
+   "avg_trips_per_day": 1.0,
+   "avg_available": 73.5,
+   "avg_trips_per_day_by_model": {
+    "RENAULT Arkana": 1.0
+   }
   },
   "miesiac": {
    "days": 1,
-   "avg_trips_per_day": 0.0,
-   "avg_available": 73.2,
-   "avg_trips_per_day_by_model": {}
+   "avg_trips_per_day": 1.0,
+   "avg_available": 73.5,
+   "avg_trips_per_day_by_model": {
+    "RENAULT Arkana": 1.0
+   }
   }
  }
 }
