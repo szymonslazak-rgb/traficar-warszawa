@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T06:58:26Z",
+ "generated_at": "2026-12-03T07:08:26Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -135,12 +135,12 @@
   },
   {
    "day": "2026-12-02",
-   "trips": 567,
+   "trips": 568,
    "reservations": 89,
    "trips_by_model": {
     "RENAULT Clio V": 225,
     "RENAULT Arkana": 209,
-    "DACIA Sandero": 58,
+    "DACIA Sandero": 59,
     "RENAULT Master": 40,
     "DACIA Dokker": 27,
     "RENAULT Kangoo": 7,
@@ -152,41 +152,41 @@
   },
   {
    "day": "2026-12-03",
-   "trips": 38,
-   "reservations": 10,
+   "trips": 40,
+   "reservations": 11,
    "trips_by_model": {
-    "RENAULT Arkana": 14,
+    "RENAULT Arkana": 15,
     "RENAULT Clio V": 14,
-    "DACIA Sandero": 7,
+    "DACIA Sandero": 8,
     "RENAULT Master": 2,
     "RENAULT Kangoo": 1
    },
-   "avg_available": 438.3,
-   "reads": 479,
+   "avg_available": 438.0,
+   "reads": 489,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 38.0,
-   "avg_available": 438.3,
+   "avg_trips_per_day": 40.0,
+   "avg_available": 438.0,
    "avg_trips_per_day_by_model": {
-    "RENAULT Arkana": 14.0,
+    "RENAULT Arkana": 15.0,
     "RENAULT Clio V": 14.0,
-    "DACIA Sandero": 7.0,
+    "DACIA Sandero": 8.0,
     "RENAULT Master": 2.0,
     "RENAULT Kangoo": 1.0
    }
   },
   "tydzien": {
    "days": 7,
-   "avg_trips_per_day": 674.3,
+   "avg_trips_per_day": 674.4,
    "avg_available": 428.1,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 258.7,
     "RENAULT Arkana": 227.1,
-    "DACIA Sandero": 73.6,
+    "DACIA Sandero": 73.7,
     "RENAULT Master": 65.6,
     "DACIA Dokker": 37.4,
     "RENAULT Kangoo": 10.6,
@@ -195,12 +195,12 @@
   },
   "miesiac": {
    "days": 9,
-   "avg_trips_per_day": 609.0,
+   "avg_trips_per_day": 609.1,
    "avg_available": 435.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 238.6,
     "RENAULT Arkana": 204.9,
-    "DACIA Sandero": 68.0,
+    "DACIA Sandero": 68.1,
     "RENAULT Master": 55.7,
     "DACIA Dokker": 32.1,
     "RENAULT Kangoo": 8.8,
