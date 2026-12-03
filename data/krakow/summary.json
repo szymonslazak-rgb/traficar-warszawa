@@ -1,62 +1,62 @@
 {
- "generated_at": "2026-12-03T20:58:41Z",
+ "generated_at": "2026-12-03T21:08:41Z",
  "zone": "Kraków",
  "days": [
   {
    "day": "2026-12-03",
-   "trips": 73,
+   "trips": 77,
    "reservations": 18,
    "trips_by_model": {
-    "RENAULT Clio V": 32,
-    "RENAULT Arkana": 20,
-    "DACIA Sandero": 11,
+    "RENAULT Clio V": 33,
+    "RENAULT Arkana": 21,
+    "DACIA Sandero": 12,
     "DACIA Dokker": 5,
     "RENAULT Master": 4,
-    "RENAULT Kangoo": 1
+    "RENAULT Kangoo": 2
    },
-   "avg_available": 211.8,
-   "reads": 260,
-   "coverage_pct": 19.7
+   "avg_available": 212.5,
+   "reads": 270,
+   "coverage_pct": 20.3
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 73.0,
-   "avg_available": 211.8,
+   "avg_trips_per_day": 77.0,
+   "avg_available": 212.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 32.0,
-    "RENAULT Arkana": 20.0,
-    "DACIA Sandero": 11.0,
+    "RENAULT Clio V": 33.0,
+    "RENAULT Arkana": 21.0,
+    "DACIA Sandero": 12.0,
     "DACIA Dokker": 5.0,
     "RENAULT Master": 4.0,
-    "RENAULT Kangoo": 1.0
+    "RENAULT Kangoo": 2.0
    }
   },
   "tydzien": {
    "days": 1,
-   "avg_trips_per_day": 73.0,
-   "avg_available": 211.8,
+   "avg_trips_per_day": 77.0,
+   "avg_available": 212.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 32.0,
-    "RENAULT Arkana": 20.0,
-    "DACIA Sandero": 11.0,
+    "RENAULT Clio V": 33.0,
+    "RENAULT Arkana": 21.0,
+    "DACIA Sandero": 12.0,
     "DACIA Dokker": 5.0,
     "RENAULT Master": 4.0,
-    "RENAULT Kangoo": 1.0
+    "RENAULT Kangoo": 2.0
    }
   },
   "miesiac": {
    "days": 1,
-   "avg_trips_per_day": 73.0,
-   "avg_available": 211.8,
+   "avg_trips_per_day": 77.0,
+   "avg_available": 212.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 32.0,
-    "RENAULT Arkana": 20.0,
-    "DACIA Sandero": 11.0,
+    "RENAULT Clio V": 33.0,
+    "RENAULT Arkana": 21.0,
+    "DACIA Sandero": 12.0,
     "DACIA Dokker": 5.0,
     "RENAULT Master": 4.0,
-    "RENAULT Kangoo": 1.0
+    "RENAULT Kangoo": 2.0
    }
   }
  }
