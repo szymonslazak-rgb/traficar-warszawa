@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T23:23:52Z",
+ "generated_at": "2026-12-03T23:33:52Z",
  "zone": "Kraków",
  "days": [
   {
@@ -20,20 +20,24 @@
   },
   {
    "day": "2026-12-04",
-   "trips": 0,
+   "trips": 1,
    "reservations": 0,
-   "trips_by_model": {},
-   "avg_available": 248.5,
-   "reads": 24,
+   "trips_by_model": {
+    "DACIA Sandero": 1
+   },
+   "avg_available": 248.6,
+   "reads": 34,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 0.0,
-   "avg_available": 248.5,
-   "avg_trips_per_day_by_model": {}
+   "avg_trips_per_day": 1.0,
+   "avg_available": 248.6,
+   "avg_trips_per_day_by_model": {
+    "DACIA Sandero": 1.0
+   }
   },
   "tydzien": {
    "days": 1,
