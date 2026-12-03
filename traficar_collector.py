@@ -1,4 +1,4 @@
-"""Reads the Traficar map for Warsaw and Tri-City every minute and infers rentals.
+"""Reads the Traficar map for Warsaw, Tri-City, Krakow, Poznan and Wroclaw every minute and infers rentals.
 
 The map lists only free cars. A car that drops off the map is booked; it counts as
 a trip only when it comes back at least 5 minutes later somewhere else. Everything is
@@ -19,17 +19,17 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from bolt import BoltData
-from report import ORDER_MIN_KM, ORDER_MIN_MINUTES, TROJMIASTO_DIR, is_order, write_report
+from report import EXTRA_CITIES, ORDER_MIN_KM, ORDER_MIN_MINUTES, is_order, write_report
 
 API = "https://fioletowe.live/api/v1"
 ZONE_ID = 2
-TROJMIASTO_ZONE_ID = 5
 WARSAW = ZoneInfo("Europe/Warsaw")
 USER_AGENT = "Mozilla/5.0 (compatible; traficar-warszawa/1.0)"
 
@@ -459,7 +459,7 @@ def main() -> int:
 
     data_root = Path(args.data)
     warsaw = open_city("Warszawa", ZONE_ID, data_root)
-    cities = [warsaw, open_city("Trójmiasto", TROJMIASTO_ZONE_ID, data_root / TROJMIASTO_DIR)]
+    cities = [warsaw] + [open_city(name, zone, data_root / folder) for _id, name, folder, zone, _from in EXTRA_CITIES]
     bolt = BoltData(data_root / "bolt.json")
     models: dict[int, dict] = {}
     deadline = time.monotonic() + args.minutes * 60
@@ -497,8 +497,8 @@ def main() -> int:
                 models = fetch_models()
             except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
                 models_error = error
-        for city in cities:
-            read_city(city, now, models, models_error)
+        with ThreadPoolExecutor(max_workers=len(cities)) as pool:
+            list(pool.map(lambda city: read_city(city, now, models, models_error), cities))
 
         bolt.poke(now)
         reads += 1
