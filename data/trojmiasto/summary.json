@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T03:23:00Z",
+ "generated_at": "2026-12-03T03:33:00Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -47,7 +47,7 @@
     "RENAULT Master": 1
    },
    "avg_available": 417.4,
-   "reads": 264,
+   "reads": 274,
    "coverage_pct": 100.0
   }
  ],
