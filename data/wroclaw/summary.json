@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T17:08:41Z",
+ "generated_at": "2026-12-03T17:18:41Z",
  "zone": "Wrocław",
  "days": [
   {
@@ -9,16 +9,16 @@
    "trips_by_model": {
     "RENAULT Arkana": 1
    },
-   "avg_available": 73.8,
-   "reads": 30,
-   "coverage_pct": 2.8
+   "avg_available": 73.6,
+   "reads": 40,
+   "coverage_pct": 3.6
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
    "avg_trips_per_day": 1.0,
-   "avg_available": 73.8,
+   "avg_available": 73.6,
    "avg_trips_per_day_by_model": {
     "RENAULT Arkana": 1.0
    }
@@ -26,7 +26,7 @@
   "tydzien": {
    "days": 1,
    "avg_trips_per_day": 1.0,
-   "avg_available": 73.8,
+   "avg_available": 73.6,
    "avg_trips_per_day_by_model": {
     "RENAULT Arkana": 1.0
    }
@@ -34,7 +34,7 @@
   "miesiac": {
    "days": 1,
    "avg_trips_per_day": 1.0,
-   "avg_available": 73.8,
+   "avg_available": 73.6,
    "avg_trips_per_day_by_model": {
     "RENAULT Arkana": 1.0
    }
