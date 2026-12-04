@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T23:24:39Z",
+ "generated_at": "2026-12-04T23:34:39Z",
  "zone": "Kraków",
  "days": [
   {
@@ -37,20 +37,24 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 0,
-   "reservations": 0,
-   "trips_by_model": {},
-   "avg_available": 245.5,
-   "reads": 25,
+   "trips": 1,
+   "reservations": 1,
+   "trips_by_model": {
+    "RENAULT Arkana": 1
+   },
+   "avg_available": 245.4,
+   "reads": 35,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 0.0,
-   "avg_available": 245.5,
-   "avg_trips_per_day_by_model": {}
+   "avg_trips_per_day": 1.0,
+   "avg_available": 245.4,
+   "avg_trips_per_day_by_model": {
+    "RENAULT Arkana": 1.0
+   }
   },
   "tydzien": {
    "days": 2,

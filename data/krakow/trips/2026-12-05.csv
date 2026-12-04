@@ -1,0 +1,2 @@
+car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
+78427,DW7WJ81,RENAULT Arkana,2026-12-04T23:13:39Z,2026-12-04T23:28:39Z,15.0,0.0,24.0,24.0,96,96,rezerwacja,
