@@ -1,3 +1,4 @@
 car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
 66485,KR9XN35,RENAULT Clio V,2026-12-03T23:25:52Z,2026-12-03T23:59:52Z,34.0,5.1,89.0,87.0,304,493,przejazd,
 69197,KK06975,RENAULT Arkana,2026-12-03T23:56:52Z,2026-12-04T00:46:52Z,50.0,6.23,88.0,87.0,628,628,przejazd,
+68533,KK61412,RENAULT Clio V,2026-12-04T00:27:52Z,2026-12-04T01:23:52Z,56.0,0.18,87.0,82.0,296,466,postoj,
