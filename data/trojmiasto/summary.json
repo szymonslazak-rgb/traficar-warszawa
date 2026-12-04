@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T09:09:03Z",
+ "generated_at": "2026-12-04T09:19:03Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -38,11 +38,11 @@
   },
   {
    "day": "2026-12-03",
-   "trips": 1112,
+   "trips": 1113,
    "reservations": 179,
    "trips_by_model": {
     "RENAULT Clio V": 498,
-    "DACIA Sandero": 321,
+    "DACIA Sandero": 322,
     "RENAULT Arkana": 199,
     "RENAULT Master": 58,
     "DACIA Dokker": 17,
@@ -55,40 +55,40 @@
   },
   {
    "day": "2026-12-04",
-   "trips": 185,
-   "reservations": 40,
+   "trips": 192,
+   "reservations": 41,
    "trips_by_model": {
-    "RENAULT Clio V": 86,
-    "DACIA Sandero": 63,
-    "RENAULT Arkana": 24,
+    "RENAULT Clio V": 90,
+    "DACIA Sandero": 65,
+    "RENAULT Arkana": 25,
     "RENAULT Master": 11,
     "DACIA Dokker": 1
    },
-   "avg_available": 391.7,
-   "reads": 609,
+   "avg_available": 390.8,
+   "reads": 619,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 185.0,
-   "avg_available": 391.7,
+   "avg_trips_per_day": 192.0,
+   "avg_available": 390.8,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 86.0,
-    "DACIA Sandero": 63.0,
-    "RENAULT Arkana": 24.0,
+    "RENAULT Clio V": 90.0,
+    "DACIA Sandero": 65.0,
+    "RENAULT Arkana": 25.0,
     "RENAULT Master": 11.0,
     "DACIA Dokker": 1.0
    }
   },
   "tydzien": {
    "days": 3,
-   "avg_trips_per_day": 931.7,
+   "avg_trips_per_day": 932.0,
    "avg_available": 354.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 410.0,
-    "DACIA Sandero": 260.0,
+    "DACIA Sandero": 260.3,
     "RENAULT Arkana": 170.7,
     "RENAULT Master": 52.0,
     "DACIA Dokker": 20.0,
@@ -98,11 +98,11 @@
   },
   "miesiac": {
    "days": 3,
-   "avg_trips_per_day": 931.7,
+   "avg_trips_per_day": 932.0,
    "avg_available": 354.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 410.0,
-    "DACIA Sandero": 260.0,
+    "DACIA Sandero": 260.3,
     "RENAULT Arkana": 170.7,
     "RENAULT Master": 52.0,
     "DACIA Dokker": 20.0,
