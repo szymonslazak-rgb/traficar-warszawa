@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T21:44:39Z",
+ "generated_at": "2026-12-04T21:54:39Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -135,11 +135,11 @@
   },
   {
    "day": "2026-12-02",
-   "trips": 609,
+   "trips": 610,
    "reservations": 89,
    "trips_by_model": {
     "RENAULT Clio V": 242,
-    "RENAULT Arkana": 221,
+    "RENAULT Arkana": 222,
     "DACIA Sandero": 64,
     "RENAULT Master": 43,
     "DACIA Dokker": 30,
@@ -169,30 +169,30 @@
   },
   {
    "day": "2026-12-04",
-   "trips": 613,
+   "trips": 620,
    "reservations": 98,
    "trips_by_model": {
-    "RENAULT Clio V": 253,
-    "RENAULT Arkana": 197,
+    "RENAULT Clio V": 257,
+    "RENAULT Arkana": 200,
     "DACIA Sandero": 80,
     "RENAULT Master": 49,
     "DACIA Dokker": 21,
     "RENAULT Kangoo": 12,
     "RENAULT Express": 1
    },
-   "avg_available": 383.4,
-   "reads": 1364,
+   "avg_available": 383.6,
+   "reads": 1374,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 613.0,
-   "avg_available": 383.4,
+   "avg_trips_per_day": 620.0,
+   "avg_available": 383.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 253.0,
-    "RENAULT Arkana": 197.0,
+    "RENAULT Clio V": 257.0,
+    "RENAULT Arkana": 200.0,
     "DACIA Sandero": 80.0,
     "RENAULT Master": 49.0,
     "DACIA Dokker": 21.0,
@@ -202,11 +202,11 @@
   },
   "tydzien": {
    "days": 7,
-   "avg_trips_per_day": 683.0,
+   "avg_trips_per_day": 683.1,
    "avg_available": 424.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 263.1,
-    "RENAULT Arkana": 228.7,
+    "RENAULT Arkana": 228.9,
     "DACIA Sandero": 76.6,
     "RENAULT Master": 65.4,
     "DACIA Dokker": 36.3,
@@ -216,11 +216,11 @@
   },
   "miesiac": {
    "days": 10,
-   "avg_trips_per_day": 611.0,
+   "avg_trips_per_day": 611.1,
    "avg_available": 432.5,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 240.0,
-    "RENAULT Arkana": 206.6,
+    "RENAULT Arkana": 206.7,
     "DACIA Sandero": 68.8,
     "RENAULT Master": 54.4,
     "DACIA Dokker": 31.0,
