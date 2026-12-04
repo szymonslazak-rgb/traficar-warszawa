@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T09:29:03Z",
+ "generated_at": "2026-12-04T09:39:03Z",
  "zone": "Wrocław",
  "days": [
   {
@@ -26,8 +26,8 @@
     "RENAULT Arkana": 4,
     "RENAULT Kangoo": 1
    },
-   "avg_available": 85.2,
-   "reads": 629,
+   "avg_available": 85.0,
+   "reads": 639,
    "coverage_pct": 100.0
   }
  ],
@@ -35,7 +35,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 19.0,
-   "avg_available": 85.2,
+   "avg_available": 85.0,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 14.0,
     "RENAULT Arkana": 4.0,
