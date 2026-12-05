@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T23:54:39Z",
+ "generated_at": "2026-12-05T00:04:39Z",
  "zone": "Kraków",
  "days": [
   {
@@ -37,23 +37,25 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 1,
+   "trips": 2,
    "reservations": 1,
    "trips_by_model": {
-    "RENAULT Arkana": 1
+    "RENAULT Arkana": 1,
+    "RENAULT Clio V": 1
    },
-   "avg_available": 245.1,
-   "reads": 55,
+   "avg_available": 245.2,
+   "reads": 65,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 1.0,
-   "avg_available": 245.1,
+   "avg_trips_per_day": 2.0,
+   "avg_available": 245.2,
    "avg_trips_per_day_by_model": {
-    "RENAULT Arkana": 1.0
+    "RENAULT Arkana": 1.0,
+    "RENAULT Clio V": 1.0
    }
   },
   "tydzien": {
