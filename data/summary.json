@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T21:45:49Z",
+ "generated_at": "2026-12-05T21:55:49Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -135,12 +135,12 @@
   },
   {
    "day": "2026-12-02",
-   "trips": 612,
+   "trips": 613,
    "reservations": 89,
    "trips_by_model": {
     "RENAULT Clio V": 243,
     "RENAULT Arkana": 222,
-    "DACIA Sandero": 65,
+    "DACIA Sandero": 66,
     "RENAULT Master": 43,
     "DACIA Dokker": 30,
     "RENAULT Kangoo": 8,
@@ -186,30 +186,30 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 637,
-   "reservations": 115,
+   "trips": 643,
+   "reservations": 116,
    "trips_by_model": {
-    "RENAULT Clio V": 248,
-    "RENAULT Arkana": 202,
+    "RENAULT Clio V": 251,
+    "RENAULT Arkana": 205,
     "DACIA Sandero": 70,
     "RENAULT Master": 68,
     "DACIA Dokker": 36,
     "RENAULT Kangoo": 11,
     "RENAULT Express": 2
    },
-   "avg_available": 354.1,
-   "reads": 1365,
+   "avg_available": 354.2,
+   "reads": 1375,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 637.0,
-   "avg_available": 354.1,
+   "avg_trips_per_day": 643.0,
+   "avg_available": 354.2,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 248.0,
-    "RENAULT Arkana": 202.0,
+    "RENAULT Clio V": 251.0,
+    "RENAULT Arkana": 205.0,
     "DACIA Sandero": 70.0,
     "RENAULT Master": 68.0,
     "DACIA Dokker": 36.0,
@@ -219,12 +219,12 @@
   },
   "tydzien": {
    "days": 7,
-   "avg_trips_per_day": 675.3,
+   "avg_trips_per_day": 675.4,
    "avg_available": 416.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 262.3,
     "RENAULT Arkana": 225.4,
-    "DACIA Sandero": 76.6,
+    "DACIA Sandero": 76.7,
     "RENAULT Master": 63.1,
     "DACIA Dokker": 34.9,
     "RENAULT Kangoo": 11.3,
@@ -238,7 +238,7 @@
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 245.0,
     "RENAULT Arkana": 208.4,
-    "DACIA Sandero": 70.6,
+    "DACIA Sandero": 70.7,
     "RENAULT Master": 54.7,
     "DACIA Dokker": 30.2,
     "RENAULT Kangoo": 9.5,
