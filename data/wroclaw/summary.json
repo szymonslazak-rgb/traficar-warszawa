@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T22:55:49Z",
+ "generated_at": "2026-12-05T23:05:49Z",
  "zone": "Wrocław",
  "days": [
   {
@@ -48,51 +48,52 @@
     "RENAULT Express": 1
    },
    "avg_available": 71.5,
-   "reads": 1435,
+   "reads": 1439,
+   "coverage_pct": 99.9
+  },
+  {
+   "day": "2026-12-06",
+   "trips": 0,
+   "reservations": 0,
+   "trips_by_model": {},
+   "avg_available": 92.0,
+   "reads": 6,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 173.0,
-   "avg_available": 71.5,
-   "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 72.0,
-    "RENAULT Arkana": 63.0,
-    "DACIA Sandero": 16.0,
-    "DACIA Dokker": 10.0,
-    "RENAULT Master": 8.0,
-    "RENAULT Kangoo": 3.0,
-    "RENAULT Express": 1.0
-   }
+   "avg_trips_per_day": 0.0,
+   "avg_available": 92.0,
+   "avg_trips_per_day_by_model": {}
   },
   "tydzien": {
-   "days": 2,
-   "avg_trips_per_day": 106.0,
-   "avg_available": 78.2,
+   "days": 3,
+   "avg_trips_per_day": 128.3,
+   "avg_available": 76.0,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 52.0,
-    "RENAULT Arkana": 29.5,
-    "DACIA Sandero": 9.5,
-    "DACIA Dokker": 5.5,
-    "RENAULT Master": 5.0,
-    "RENAULT Kangoo": 4.0,
-    "RENAULT Express": 0.5
+    "RENAULT Clio V": 58.7,
+    "RENAULT Arkana": 40.7,
+    "DACIA Sandero": 11.7,
+    "DACIA Dokker": 7.0,
+    "RENAULT Master": 6.0,
+    "RENAULT Kangoo": 3.7,
+    "RENAULT Express": 0.7
    }
   },
   "miesiac": {
-   "days": 2,
-   "avg_trips_per_day": 106.0,
-   "avg_available": 78.2,
+   "days": 3,
+   "avg_trips_per_day": 128.3,
+   "avg_available": 76.0,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 52.0,
-    "RENAULT Arkana": 29.5,
-    "DACIA Sandero": 9.5,
-    "DACIA Dokker": 5.5,
-    "RENAULT Master": 5.0,
-    "RENAULT Kangoo": 4.0,
-    "RENAULT Express": 0.5
+    "RENAULT Clio V": 58.7,
+    "RENAULT Arkana": 40.7,
+    "DACIA Sandero": 11.7,
+    "DACIA Dokker": 7.0,
+    "RENAULT Master": 6.0,
+    "RENAULT Kangoo": 3.7,
+    "RENAULT Express": 0.7
    }
   }
  }
