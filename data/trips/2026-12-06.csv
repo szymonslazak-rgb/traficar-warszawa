@@ -1,2 +1,4 @@
 car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
 79006,KK21201,RENAULT Clio V,2026-12-05T23:04:49Z,2026-12-05T23:25:49Z,21.0,7.59,89.0,87.0,304,493,przejazd,
+83569,KK5142H,RENAULT Arkana,2026-12-05T23:16:49Z,2026-12-05T23:40:49Z,24.0,4.71,91.0,90.0,368,642,przejazd,
+79920,WH4923C,RENAULT Clio V,2026-12-05T23:30:49Z,2026-12-05T23:45:49Z,15.0,0.0,73.0,73.0,413,413,rezerwacja,
