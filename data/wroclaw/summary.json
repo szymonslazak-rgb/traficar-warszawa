@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T10:25:16Z",
+ "generated_at": "2026-12-05T10:35:16Z",
  "zone": "Wrocław",
  "days": [
   {
@@ -19,13 +19,13 @@
   },
   {
    "day": "2026-12-04",
-   "trips": 159,
+   "trips": 160,
    "reservations": 29,
    "trips_by_model": {
     "RENAULT Clio V": 83,
     "RENAULT Arkana": 39,
     "DACIA Sandero": 16,
-    "DACIA Dokker": 10,
+    "DACIA Dokker": 11,
     "RENAULT Kangoo": 5,
     "RENAULT Master": 5,
     "RENAULT Express": 1
@@ -36,28 +36,28 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 28,
+   "trips": 29,
    "reservations": 6,
    "trips_by_model": {
     "RENAULT Clio V": 14,
-    "RENAULT Arkana": 10,
+    "RENAULT Arkana": 11,
     "DACIA Sandero": 2,
     "RENAULT Master": 1,
     "DACIA Dokker": 1
    },
-   "avg_available": 79.4,
-   "reads": 685,
+   "avg_available": 79.2,
+   "reads": 695,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 28.0,
-   "avg_available": 79.4,
+   "avg_trips_per_day": 29.0,
+   "avg_available": 79.2,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 14.0,
-    "RENAULT Arkana": 10.0,
+    "RENAULT Arkana": 11.0,
     "DACIA Sandero": 2.0,
     "RENAULT Master": 1.0,
     "DACIA Dokker": 1.0
@@ -65,13 +65,13 @@
   },
   "tydzien": {
    "days": 2,
-   "avg_trips_per_day": 100.5,
+   "avg_trips_per_day": 101.0,
    "avg_available": 78.2,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 51.0,
     "RENAULT Arkana": 27.5,
     "DACIA Sandero": 9.5,
-    "DACIA Dokker": 5.0,
+    "DACIA Dokker": 5.5,
     "RENAULT Master": 4.0,
     "RENAULT Kangoo": 3.0,
     "RENAULT Express": 0.5
@@ -79,13 +79,13 @@
   },
   "miesiac": {
    "days": 2,
-   "avg_trips_per_day": 100.5,
+   "avg_trips_per_day": 101.0,
    "avg_available": 78.2,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 51.0,
     "RENAULT Arkana": 27.5,
     "DACIA Sandero": 9.5,
-    "DACIA Dokker": 5.0,
+    "DACIA Dokker": 5.5,
     "RENAULT Master": 4.0,
     "RENAULT Kangoo": 3.0,
     "RENAULT Express": 0.5
