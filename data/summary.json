@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T12:05:16Z",
+ "generated_at": "2026-12-05T12:15:16Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -118,10 +118,10 @@
   },
   {
    "day": "2026-12-01",
-   "trips": 643,
+   "trips": 644,
    "reservations": 98,
    "trips_by_model": {
-    "RENAULT Clio V": 255,
+    "RENAULT Clio V": 256,
     "RENAULT Arkana": 223,
     "DACIA Sandero": 70,
     "RENAULT Master": 53,
@@ -186,41 +186,41 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 180,
-   "reservations": 53,
+   "trips": 187,
+   "reservations": 56,
    "trips_by_model": {
-    "RENAULT Arkana": 69,
-    "RENAULT Clio V": 65,
+    "RENAULT Arkana": 73,
+    "RENAULT Clio V": 67,
     "DACIA Sandero": 20,
-    "RENAULT Master": 14,
+    "RENAULT Master": 15,
     "DACIA Dokker": 10,
     "RENAULT Kangoo": 2
    },
-   "avg_available": 393.2,
-   "reads": 785,
+   "avg_available": 391.7,
+   "reads": 795,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 180.0,
-   "avg_available": 393.2,
+   "avg_trips_per_day": 187.0,
+   "avg_available": 391.7,
    "avg_trips_per_day_by_model": {
-    "RENAULT Arkana": 69.0,
-    "RENAULT Clio V": 65.0,
+    "RENAULT Arkana": 73.0,
+    "RENAULT Clio V": 67.0,
     "DACIA Sandero": 20.0,
-    "RENAULT Master": 14.0,
+    "RENAULT Master": 15.0,
     "DACIA Dokker": 10.0,
     "RENAULT Kangoo": 2.0
    }
   },
   "tydzien": {
    "days": 7,
-   "avg_trips_per_day": 672.4,
+   "avg_trips_per_day": 672.6,
    "avg_available": 416.3,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 261.0,
+    "RENAULT Clio V": 261.1,
     "RENAULT Arkana": 224.4,
     "DACIA Sandero": 76.3,
     "RENAULT Master": 63.0,
@@ -231,10 +231,10 @@
   },
   "miesiac": {
    "days": 11,
-   "avg_trips_per_day": 617.6,
+   "avg_trips_per_day": 617.7,
    "avg_available": 428.1,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 244.2,
+    "RENAULT Clio V": 244.3,
     "RENAULT Arkana": 207.7,
     "DACIA Sandero": 70.5,
     "RENAULT Master": 54.6,
