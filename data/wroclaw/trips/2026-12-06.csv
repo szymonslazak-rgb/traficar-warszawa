@@ -1,0 +1,2 @@
+car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
+75885,KK17234,RENAULT Arkana,2026-12-05T23:00:49Z,2026-12-05T23:28:49Z,28.0,3.73,48.0,48.0,342,342,przejazd,
