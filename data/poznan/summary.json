@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T03:10:39Z",
+ "generated_at": "2026-12-05T03:19:52Z",
  "zone": "Poznań",
  "days": [
   {
@@ -44,7 +44,7 @@
     "DACIA Sandero": 1
    },
    "avg_available": 95.0,
-   "reads": 250,
+   "reads": 260,
    "coverage_pct": 100.0
   }
  ],

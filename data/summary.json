@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T03:10:39Z",
+ "generated_at": "2026-12-05T03:19:52Z",
  "zone": "Warszawa",
  "days": [
   {
@@ -186,26 +186,26 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 25,
+   "trips": 27,
    "reservations": 6,
    "trips_by_model": {
     "RENAULT Arkana": 16,
-    "RENAULT Clio V": 5,
+    "RENAULT Clio V": 7,
     "DACIA Sandero": 4
    },
-   "avg_available": 424.5,
-   "reads": 250,
+   "avg_available": 424.7,
+   "reads": 260,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 25.0,
-   "avg_available": 424.5,
+   "avg_trips_per_day": 27.0,
+   "avg_available": 424.7,
    "avg_trips_per_day_by_model": {
     "RENAULT Arkana": 16.0,
-    "RENAULT Clio V": 5.0,
+    "RENAULT Clio V": 7.0,
     "DACIA Sandero": 4.0
    }
   },
