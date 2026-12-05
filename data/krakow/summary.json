@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T07:19:52Z",
+ "generated_at": "2026-12-05T07:29:52Z",
  "zone": "Kraków",
  "days": [
   {
@@ -20,14 +20,14 @@
   },
   {
    "day": "2026-12-04",
-   "trips": 562,
+   "trips": 563,
    "reservations": 92,
    "trips_by_model": {
     "RENAULT Clio V": 254,
     "DACIA Sandero": 122,
     "RENAULT Arkana": 85,
     "RENAULT Master": 56,
-    "DACIA Dokker": 21,
+    "DACIA Dokker": 22,
     "RENAULT Kangoo": 13,
     "RENAULT Express": 11
    },
@@ -37,26 +37,26 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 46,
+   "trips": 47,
    "reservations": 16,
    "trips_by_model": {
-    "RENAULT Clio V": 29,
+    "RENAULT Clio V": 30,
     "DACIA Sandero": 10,
     "RENAULT Arkana": 6,
     "RENAULT Master": 1
    },
-   "avg_available": 245.0,
-   "reads": 500,
+   "avg_available": 244.6,
+   "reads": 510,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 46.0,
-   "avg_available": 245.0,
+   "avg_trips_per_day": 47.0,
+   "avg_available": 244.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 29.0,
+    "RENAULT Clio V": 30.0,
     "DACIA Sandero": 10.0,
     "RENAULT Arkana": 6.0,
     "RENAULT Master": 1.0
@@ -64,28 +64,28 @@
   },
   "tydzien": {
    "days": 2,
-   "avg_trips_per_day": 341.0,
+   "avg_trips_per_day": 341.5,
    "avg_available": 217.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 149.0,
     "DACIA Sandero": 71.5,
     "RENAULT Arkana": 60.5,
     "RENAULT Master": 33.0,
-    "DACIA Dokker": 13.5,
+    "DACIA Dokker": 14.0,
     "RENAULT Kangoo": 8.0,
     "RENAULT Express": 5.5
    }
   },
   "miesiac": {
    "days": 2,
-   "avg_trips_per_day": 341.0,
+   "avg_trips_per_day": 341.5,
    "avg_available": 217.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 149.0,
     "DACIA Sandero": 71.5,
     "RENAULT Arkana": 60.5,
     "RENAULT Master": 33.0,
-    "DACIA Dokker": 13.5,
+    "DACIA Dokker": 14.0,
     "RENAULT Kangoo": 8.0,
     "RENAULT Express": 5.5
    }
