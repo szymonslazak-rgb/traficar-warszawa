@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T05:19:52Z",
+ "generated_at": "2026-12-05T05:29:52Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -80,8 +80,8 @@
     "DACIA Sandero": 10,
     "RENAULT Master": 1
    },
-   "avg_available": 418.9,
-   "reads": 380,
+   "avg_available": 418.8,
+   "reads": 390,
    "coverage_pct": 100.0
   }
  ],
@@ -89,7 +89,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 44.0,
-   "avg_available": 418.9,
+   "avg_available": 418.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 22.0,
     "RENAULT Arkana": 11.0,
