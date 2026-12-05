@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T22:45:49Z",
+ "generated_at": "2026-12-05T22:55:49Z",
  "zone": "Poznań",
  "days": [
   {
@@ -37,7 +37,7 @@
   {
    "day": "2026-12-05",
    "trips": 208,
-   "reservations": 38,
+   "reservations": 39,
    "trips_by_model": {
     "RENAULT Clio V": 65,
     "DACIA Sandero": 54,
@@ -47,7 +47,7 @@
     "RENAULT Kangoo": 8
    },
    "avg_available": 72.7,
-   "reads": 1425,
+   "reads": 1435,
    "coverage_pct": 100.0
   }
  ],
