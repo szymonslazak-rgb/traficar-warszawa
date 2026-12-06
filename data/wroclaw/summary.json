@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T22:46:43Z",
+ "generated_at": "2026-12-06T22:56:43Z",
  "zone": "Wrocław",
  "days": [
   {
@@ -63,8 +63,8 @@
     "DACIA Dokker": 5,
     "RENAULT Kangoo": 1
    },
-   "avg_available": 83.2,
-   "reads": 1425,
+   "avg_available": 83.3,
+   "reads": 1435,
    "coverage_pct": 99.9
   }
  ],
@@ -72,7 +72,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 149.0,
-   "avg_available": 83.2,
+   "avg_available": 83.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 68.0,
     "RENAULT Arkana": 48.0,
