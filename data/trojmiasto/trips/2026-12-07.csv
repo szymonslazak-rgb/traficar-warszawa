@@ -1,2 +1,4 @@
 car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
 70698,KK13178,RENAULT Clio V,2026-12-06T23:02:43Z,2026-12-06T23:11:43Z,9.0,1.08,80.0,80.0,272,453,przejazd,
+66824,SK901WK,DACIA Sandero,2026-12-06T23:05:43Z,2026-12-06T23:28:43Z,23.0,6.28,59.0,59.0,240,375,przejazd,
+71381,KK14952,DACIA Sandero,2026-12-06T23:13:43Z,2026-12-06T23:29:43Z,16.0,4.43,72.0,72.0,288,450,przejazd,
