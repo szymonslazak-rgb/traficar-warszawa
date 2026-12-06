@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T01:45:49Z",
+ "generated_at": "2026-12-06T01:55:49Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -72,12 +72,12 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 1150,
+   "trips": 1152,
    "reservations": 186,
    "trips_by_model": {
     "RENAULT Clio V": 488,
-    "DACIA Sandero": 319,
-    "RENAULT Arkana": 204,
+    "DACIA Sandero": 320,
+    "RENAULT Arkana": 205,
     "RENAULT Master": 74,
     "DACIA Dokker": 40,
     "RENAULT Kangoo": 14,
@@ -89,37 +89,37 @@
   },
   {
    "day": "2026-12-06",
-   "trips": 21,
-   "reservations": 5,
+   "trips": 22,
+   "reservations": 6,
    "trips_by_model": {
     "RENAULT Clio V": 12,
     "RENAULT Arkana": 6,
-    "DACIA Sandero": 3
+    "DACIA Sandero": 4
    },
-   "avg_available": 390.9,
-   "reads": 166,
+   "avg_available": 391.6,
+   "reads": 176,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 21.0,
-   "avg_available": 390.9,
+   "avg_trips_per_day": 22.0,
+   "avg_available": 391.6,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 12.0,
     "RENAULT Arkana": 6.0,
-    "DACIA Sandero": 3.0
+    "DACIA Sandero": 4.0
    }
   },
   "tydzien": {
    "days": 5,
-   "avg_trips_per_day": 1035.6,
+   "avg_trips_per_day": 1036.0,
    "avg_available": 351.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 450.8,
-    "DACIA Sandero": 292.6,
-    "RENAULT Arkana": 188.2,
+    "DACIA Sandero": 292.8,
+    "RENAULT Arkana": 188.4,
     "RENAULT Master": 59.0,
     "DACIA Dokker": 24.6,
     "RENAULT Kangoo": 12.6,
@@ -128,12 +128,12 @@
   },
   "miesiac": {
    "days": 5,
-   "avg_trips_per_day": 1035.6,
+   "avg_trips_per_day": 1036.0,
    "avg_available": 351.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 450.8,
-    "DACIA Sandero": 292.6,
-    "RENAULT Arkana": 188.2,
+    "DACIA Sandero": 292.8,
+    "RENAULT Arkana": 188.4,
     "RENAULT Master": 59.0,
     "DACIA Dokker": 24.6,
     "RENAULT Kangoo": 12.6,
