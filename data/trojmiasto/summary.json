@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T02:41:02Z",
+ "generated_at": "2026-12-06T02:51:02Z",
  "zone": "Trójmiasto",
  "days": [
   {
@@ -55,11 +55,11 @@
   },
   {
    "day": "2026-12-04",
-   "trips": 1171,
+   "trips": 1172,
    "reservations": 175,
    "trips_by_model": {
     "RENAULT Clio V": 516,
-    "DACIA Sandero": 346,
+    "DACIA Sandero": 347,
     "RENAULT Arkana": 209,
     "RENAULT Master": 61,
     "DACIA Dokker": 22,
@@ -72,12 +72,12 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 1152,
+   "trips": 1153,
    "reservations": 186,
    "trips_by_model": {
     "RENAULT Clio V": 488,
     "DACIA Sandero": 320,
-    "RENAULT Arkana": 205,
+    "RENAULT Arkana": 206,
     "RENAULT Master": 74,
     "DACIA Dokker": 40,
     "RENAULT Kangoo": 14,
@@ -96,8 +96,8 @@
     "RENAULT Arkana": 7,
     "DACIA Sandero": 4
    },
-   "avg_available": 394.5,
-   "reads": 221,
+   "avg_available": 395.2,
+   "reads": 231,
    "coverage_pct": 100.0
   }
  ],
@@ -105,7 +105,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 24.0,
-   "avg_available": 394.5,
+   "avg_available": 395.2,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 13.0,
     "RENAULT Arkana": 7.0,
@@ -114,12 +114,12 @@
   },
   "tydzien": {
    "days": 5,
-   "avg_trips_per_day": 1036.0,
+   "avg_trips_per_day": 1036.4,
    "avg_available": 351.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 450.8,
-    "DACIA Sandero": 292.8,
-    "RENAULT Arkana": 188.4,
+    "DACIA Sandero": 293.0,
+    "RENAULT Arkana": 188.6,
     "RENAULT Master": 59.0,
     "DACIA Dokker": 24.6,
     "RENAULT Kangoo": 12.6,
@@ -128,12 +128,12 @@
   },
   "miesiac": {
    "days": 5,
-   "avg_trips_per_day": 1036.0,
+   "avg_trips_per_day": 1036.4,
    "avg_available": 351.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 450.8,
-    "DACIA Sandero": 292.8,
-    "RENAULT Arkana": 188.4,
+    "DACIA Sandero": 293.0,
+    "RENAULT Arkana": 188.6,
     "RENAULT Master": 59.0,
     "DACIA Dokker": 24.6,
     "RENAULT Kangoo": 12.6,
