@@ -1,3 +1,4 @@
 car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
 75885,KK17234,RENAULT Arkana,2026-12-05T23:00:49Z,2026-12-05T23:28:49Z,28.0,3.73,48.0,48.0,342,342,przejazd,
 83628,WND2796E,RENAULT Arkana,2026-12-05T23:15:49Z,2026-12-05T23:47:49Z,32.0,5.2,90.0,88.0,360,628,przejazd,
+80138,WY896XU,RENAULT Clio V,2026-12-05T23:30:49Z,2026-12-06T00:36:49Z,66.0,0.75,52.0,50.0,293,280,przejazd,
