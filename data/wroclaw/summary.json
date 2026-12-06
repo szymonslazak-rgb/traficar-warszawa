@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T20:36:43Z",
+ "generated_at": "2026-12-06T20:46:43Z",
  "zone": "Wrocław",
  "days": [
   {
@@ -64,7 +64,7 @@
     "RENAULT Kangoo": 1
    },
    "avg_available": 82.6,
-   "reads": 1295,
+   "reads": 1305,
    "coverage_pct": 99.9
   }
  ],
