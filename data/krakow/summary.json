@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T23:16:43Z",
+ "generated_at": "2026-12-06T23:26:43Z",
  "zone": "Kraków",
  "days": [
   {
@@ -37,10 +37,10 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 571,
+   "trips": 572,
    "reservations": 91,
    "trips_by_model": {
-    "RENAULT Clio V": 258,
+    "RENAULT Clio V": 259,
     "DACIA Sandero": 104,
     "RENAULT Arkana": 94,
     "RENAULT Master": 49,
@@ -54,14 +54,14 @@
   },
   {
    "day": "2026-12-06",
-   "trips": 440,
+   "trips": 443,
    "reservations": 69,
    "trips_by_model": {
-    "RENAULT Clio V": 188,
+    "RENAULT Clio V": 189,
     "DACIA Sandero": 95,
-    "RENAULT Arkana": 74,
+    "RENAULT Arkana": 75,
     "RENAULT Master": 38,
-    "DACIA Dokker": 24,
+    "DACIA Dokker": 25,
     "RENAULT Kangoo": 17,
     "RENAULT Express": 4
    },
@@ -74,8 +74,8 @@
    "trips": 0,
    "reservations": 0,
    "trips_by_model": {},
-   "avg_available": 268.8,
-   "reads": 17,
+   "avg_available": 269.4,
+   "reads": 27,
    "coverage_pct": 100.0
   }
  ],
@@ -83,33 +83,33 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 0.0,
-   "avg_available": 268.8,
+   "avg_available": 269.4,
    "avg_trips_per_day_by_model": {}
   },
   "tydzien": {
    "days": 4,
-   "avg_trips_per_day": 434.2,
+   "avg_trips_per_day": 435.2,
    "avg_available": 214.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 189.5,
+    "RENAULT Clio V": 190.0,
     "DACIA Sandero": 87.5,
-    "RENAULT Arkana": 76.2,
+    "RENAULT Arkana": 76.5,
     "RENAULT Master": 39.0,
-    "DACIA Dokker": 22.8,
+    "DACIA Dokker": 23.0,
     "RENAULT Kangoo": 13.0,
     "RENAULT Express": 6.2
    }
   },
   "miesiac": {
    "days": 4,
-   "avg_trips_per_day": 434.2,
+   "avg_trips_per_day": 435.2,
    "avg_available": 214.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 189.5,
+    "RENAULT Clio V": 190.0,
     "DACIA Sandero": 87.5,
-    "RENAULT Arkana": 76.2,
+    "RENAULT Arkana": 76.5,
     "RENAULT Master": 39.0,
-    "DACIA Dokker": 22.8,
+    "DACIA Dokker": 23.0,
     "RENAULT Kangoo": 13.0,
     "RENAULT Express": 6.2
    }

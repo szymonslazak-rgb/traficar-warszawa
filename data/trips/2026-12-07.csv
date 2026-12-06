@@ -1,0 +1,2 @@
+car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
+71277,KK13180,DACIA Sandero,2026-12-06T23:21:43Z,2026-12-06T23:22:43Z,1.0,0.01,44.0,44.0,275,275,rezerwacja,
