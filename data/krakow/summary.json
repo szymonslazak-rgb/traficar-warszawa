@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T15:31:31Z",
+ "generated_at": "2026-12-06T15:41:31Z",
  "zone": "Kraków",
  "days": [
   {
@@ -37,10 +37,10 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 555,
+   "trips": 556,
    "reservations": 91,
    "trips_by_model": {
-    "RENAULT Clio V": 250,
+    "RENAULT Clio V": 251,
     "DACIA Sandero": 101,
     "RENAULT Arkana": 90,
     "RENAULT Master": 48,
@@ -54,43 +54,43 @@
   },
   {
    "day": "2026-12-06",
-   "trips": 223,
-   "reservations": 44,
+   "trips": 225,
+   "reservations": 46,
    "trips_by_model": {
     "RENAULT Clio V": 103,
     "DACIA Sandero": 56,
-    "RENAULT Arkana": 26,
+    "RENAULT Arkana": 27,
     "RENAULT Master": 18,
     "DACIA Dokker": 12,
-    "RENAULT Kangoo": 6,
+    "RENAULT Kangoo": 7,
     "RENAULT Express": 2
    },
-   "avg_available": 220.2,
-   "reads": 991,
+   "avg_available": 219.8,
+   "reads": 1001,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 223.0,
-   "avg_available": 220.2,
+   "avg_trips_per_day": 225.0,
+   "avg_available": 219.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 103.0,
     "DACIA Sandero": 56.0,
-    "RENAULT Arkana": 26.0,
+    "RENAULT Arkana": 27.0,
     "RENAULT Master": 18.0,
     "DACIA Dokker": 12.0,
-    "RENAULT Kangoo": 6.0,
+    "RENAULT Kangoo": 7.0,
     "RENAULT Express": 2.0
    }
   },
   "tydzien": {
    "days": 3,
-   "avg_trips_per_day": 425.3,
+   "avg_trips_per_day": 425.7,
    "avg_available": 212.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 187.0,
+    "RENAULT Clio V": 187.3,
     "DACIA Sandero": 83.7,
     "RENAULT Arkana": 75.0,
     "RENAULT Master": 39.0,
@@ -101,10 +101,10 @@
   },
   "miesiac": {
    "days": 3,
-   "avg_trips_per_day": 425.3,
+   "avg_trips_per_day": 425.7,
    "avg_available": 212.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 187.0,
+    "RENAULT Clio V": 187.3,
     "DACIA Sandero": 83.7,
     "RENAULT Arkana": 75.0,
     "RENAULT Master": 39.0,
