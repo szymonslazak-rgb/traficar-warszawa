@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T00:46:43Z",
+ "generated_at": "2026-12-07T00:56:43Z",
  "zone": "Poznań",
  "days": [
   {
@@ -71,8 +71,8 @@
    "trips": 0,
    "reservations": 0,
    "trips_by_model": {},
-   "avg_available": 77.7,
-   "reads": 107,
+   "avg_available": 77.5,
+   "reads": 117,
    "coverage_pct": 100.0
   }
  ],
@@ -80,7 +80,7 @@
   "doba": {
    "days": 1,
    "avg_trips_per_day": 0.0,
-   "avg_available": 77.7,
+   "avg_available": 77.5,
    "avg_trips_per_day_by_model": {}
   },
   "tydzien": {
