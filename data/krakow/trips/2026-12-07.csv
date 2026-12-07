@@ -1,3 +1,4 @@
 car_id,reg_plate,model,start_at,end_at,minutes,distance_km,fuel_start,fuel_end,range_start,range_end,kind,note
 83507,WND2769E,RENAULT Arkana,2026-12-06T23:23:43Z,2026-12-06T23:36:43Z,13.0,2.68,80.0,80.0,320,571,przejazd,
 61508,KR8YG38,RENAULT Clio V,2026-12-06T23:17:43Z,2026-12-06T23:37:43Z,20.0,0.27,78.0,75.0,264,426,postoj,
+68630,KK09223,DACIA Sandero,2026-12-06T23:43:43Z,2026-12-06T23:58:43Z,15.0,0.0,29.0,29.0,120,120,rezerwacja,
