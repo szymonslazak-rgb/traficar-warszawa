@@ -207,11 +207,17 @@ def render(data: dict, lang: str = "pl") -> str:
     return TEMPLATE.read_text("utf-8").replace("__DATA__", payload)
 
 
-def write_report(root: Path, out: Path, bolt: dict, now: datetime) -> None:
+def write_report(root: Path, out: Path, bolt: dict, now: datetime, password: str | None = None) -> None:
+    """Writes both language pages; with a password they are encrypted behind a login page."""
     data = build_site(root, bolt, now)
     for lang, relative in LANGUAGES.items():
         path = out.parent / relative
         path.parent.mkdir(parents=True, exist_ok=True)
+        page = render(data, lang)
+        if password:
+            from protect import encrypt_page
+
+            page = encrypt_page(page, password, lang)
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(render(data, lang), "utf-8")
+        tmp.write_text(page, "utf-8")
         tmp.replace(path)
