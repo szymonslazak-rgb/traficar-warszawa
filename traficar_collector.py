@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import signal
 import subprocess
 import sys
@@ -388,9 +389,9 @@ class Store:
             return list(csv.DictReader(handle))
 
 
-def git_push(paths: list[str], message: str) -> None:
+def git_push(paths: list[str], message: str, cwd: str | None = None) -> None:
     def run(*args: str, check: bool = True) -> subprocess.CompletedProcess:
-        return subprocess.run(["git", *args], check=check, capture_output=True, text=True)
+        return subprocess.run(["git", *args], check=check, capture_output=True, text=True, cwd=cwd)
 
     run("add", "--", *paths)
     if run("diff", "--cached", "--quiet", check=False).returncode == 0:
@@ -455,9 +456,12 @@ def main() -> int:
     parser.add_argument("--save-every", type=int, default=10, help="zapis co tyle odczytow")
     parser.add_argument("--report", default="docs/index.html", help="plik strony z tabelami")
     parser.add_argument("--git", action="store_true", help="commit i push danych")
+    parser.add_argument("--data-repo", action="store_true",
+                        help="folder z danymi to osobne (prywatne) repozytorium, push idzie z jego wnetrza")
     args = parser.parse_args()
 
     data_root = Path(args.data)
+    password = os.environ.get("PAGE_PASSWORD") or None
     warsaw = open_city("Warszawa", ZONE_ID, data_root)
     cities = [warsaw] + [open_city(name, zone, data_root / folder) for _id, name, folder, zone, _from in EXTRA_CITIES]
     bolt = BoltData(data_root / "bolt.json")
@@ -479,13 +483,22 @@ def main() -> int:
         bolt.save()
         summaries = {city.name: city.store.write_summary(now) for city in cities}
         today = summaries[warsaw.name]["periods"].get("doba") or {}
-        try:
-            write_report(data_root, Path(args.report), bolt.snapshot(), now)
-        except (OSError, ValueError, KeyError) as error:
-            print(f"nie udalo sie zbudowac strony: {error}", file=sys.stderr, flush=True)
+        if args.git and not password:
+            print("brak PAGE_PASSWORD: nie zapisuje strony, zeby nie opublikowac jej jawnie", file=sys.stderr, flush=True)
+        else:
+            try:
+                write_report(data_root, Path(args.report), bolt.snapshot(), now, password)
+            except (OSError, ValueError, KeyError, RuntimeError) as error:
+                print(f"nie udalo sie zbudowac strony: {error}", file=sys.stderr, flush=True)
         if args.git:
-            git_push([args.data, str(Path(args.report).parent)], f"Traficar Warszawa {now.astimezone(WARSAW):%Y-%m-%d %H:%M}"
-                     f" · przejazdy dzis {today.get('avg_trips_per_day', 0)}")
+            message = (f"Traficar Warszawa {now.astimezone(WARSAW):%Y-%m-%d %H:%M}"
+                       f" · przejazdy dzis {today.get('avg_trips_per_day', 0)}")
+            report_dir = str(Path(args.report).parent)
+            if args.data_repo:
+                git_push(["."], message, cwd=args.data)
+                git_push([report_dir], message)
+            else:
+                git_push([args.data, report_dir], message)
 
     reads = 0
     while not stopping and time.monotonic() < deadline:
