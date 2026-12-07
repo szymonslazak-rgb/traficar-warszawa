@@ -3,7 +3,8 @@
 The page itself is encrypted with AES-256-GCM, the key derived from the password with PBKDF2.
 What goes on the public site is a small login page plus the encrypted bytes: without the
 password there is nothing readable in it. The browser decrypts the page locally with WebCrypto
-and remembers the password for 24 hours, so the page's automatic reload does not ask again.
+and remembers the password for 24 hours from the moment it was typed, so the automatic reload
+does not ask again. After 24 hours the password is requested once more.
 """
 
 from __future__ import annotations
@@ -95,8 +96,8 @@ button:disabled { opacity: 0.6; cursor: default; }
   }
   // END decrypt
 
-  function remember(password) {
-    try { localStorage.setItem(KEY, JSON.stringify({ p: password, t: Date.now() })); } catch (e) {}
+  function remember(password, since) {
+    try { localStorage.setItem(KEY, JSON.stringify({ p: password, t: since })); } catch (e) {}
   }
   function forget() {
     try { localStorage.removeItem(KEY); } catch (e) {}
@@ -104,13 +105,15 @@ button:disabled { opacity: 0.6; cursor: default; }
   function saved() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY) || "null");
-      return s && Date.now() - s.t < TTL ? s.p : null;
+      if (!s) return null;
+      if (Date.now() - s.t >= TTL) { forget(); return null; }
+      return s;
     } catch (e) { return null; }
   }
-  async function unlock(password) {
+  async function unlock(password, since) {
     var html;
     try { html = await decryptPayload(password, P); } catch (e) { return false; }
-    remember(password);
+    remember(password, since);
     document.open();
     document.write(html);
     document.close();
@@ -121,7 +124,7 @@ button:disabled { opacity: 0.6; cursor: default; }
     e.preventDefault();
     go.disabled = true;
     msg.textContent = TEXT.busy;
-    var ok = await unlock(pw.value);
+    var ok = await unlock(pw.value, Date.now());
     if (!ok) {
       msg.textContent = TEXT.wrong;
       go.disabled = false;
@@ -130,7 +133,7 @@ button:disabled { opacity: 0.6; cursor: default; }
   });
 
   var stored = saved();
-  if (stored) unlock(stored).then(function (ok) { if (!ok) forget(); });
+  if (stored) unlock(stored.p, stored.t).then(function (ok) { if (!ok) forget(); });
 })();
 </script>
 </body>
