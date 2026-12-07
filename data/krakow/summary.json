@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T07:27:20Z",
+ "generated_at": "2026-12-07T07:37:20Z",
  "zone": "Kraków",
  "days": [
   {
@@ -37,10 +37,10 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 574,
+   "trips": 575,
    "reservations": 91,
    "trips_by_model": {
-    "RENAULT Clio V": 261,
+    "RENAULT Clio V": 262,
     "DACIA Sandero": 104,
     "RENAULT Arkana": 94,
     "RENAULT Master": 49,
@@ -54,14 +54,14 @@
   },
   {
    "day": "2026-12-06",
-   "trips": 449,
+   "trips": 450,
    "reservations": 69,
    "trips_by_model": {
     "RENAULT Clio V": 192,
     "DACIA Sandero": 97,
     "RENAULT Arkana": 76,
     "RENAULT Master": 38,
-    "DACIA Dokker": 25,
+    "DACIA Dokker": 26,
     "RENAULT Kangoo": 17,
     "RENAULT Express": 4
    },
@@ -71,28 +71,28 @@
   },
   {
    "day": "2026-12-07",
-   "trips": 46,
+   "trips": 49,
    "reservations": 11,
    "trips_by_model": {
-    "RENAULT Clio V": 23,
-    "DACIA Sandero": 12,
+    "RENAULT Clio V": 25,
+    "DACIA Sandero": 13,
     "RENAULT Arkana": 9,
     "RENAULT Master": 1,
     "DACIA Dokker": 1
    },
-   "avg_available": 272.1,
-   "reads": 507,
+   "avg_available": 271.5,
+   "reads": 517,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 46.0,
-   "avg_available": 272.1,
+   "avg_trips_per_day": 49.0,
+   "avg_available": 271.5,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 23.0,
-    "DACIA Sandero": 12.0,
+    "RENAULT Clio V": 25.0,
+    "DACIA Sandero": 13.0,
     "RENAULT Arkana": 9.0,
     "RENAULT Master": 1.0,
     "DACIA Dokker": 1.0
@@ -100,28 +100,28 @@
   },
   "tydzien": {
    "days": 4,
-   "avg_trips_per_day": 437.8,
+   "avg_trips_per_day": 438.2,
    "avg_available": 214.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 191.8,
+    "RENAULT Clio V": 192.0,
     "DACIA Sandero": 88.0,
     "RENAULT Arkana": 76.8,
     "RENAULT Master": 39.0,
-    "DACIA Dokker": 23.0,
+    "DACIA Dokker": 23.2,
     "RENAULT Kangoo": 13.0,
     "RENAULT Express": 6.2
    }
   },
   "miesiac": {
    "days": 4,
-   "avg_trips_per_day": 437.8,
+   "avg_trips_per_day": 438.2,
    "avg_available": 214.6,
    "avg_trips_per_day_by_model": {
-    "RENAULT Clio V": 191.8,
+    "RENAULT Clio V": 192.0,
     "DACIA Sandero": 88.0,
     "RENAULT Arkana": 76.8,
     "RENAULT Master": 39.0,
-    "DACIA Dokker": 23.0,
+    "DACIA Dokker": 23.2,
     "RENAULT Kangoo": 13.0,
     "RENAULT Express": 6.2
    }
