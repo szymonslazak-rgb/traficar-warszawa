@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:17:20Z",
+ "generated_at": "2026-12-07T10:27:20Z",
  "zone": "Poznań",
  "days": [
   {
@@ -36,12 +36,12 @@
   },
   {
    "day": "2026-12-05",
-   "trips": 237,
+   "trips": 238,
    "reservations": 39,
    "trips_by_model": {
     "RENAULT Clio V": 75,
     "RENAULT Arkana": 59,
-    "DACIA Sandero": 55,
+    "DACIA Sandero": 56,
     "RENAULT Master": 21,
     "DACIA Dokker": 17,
     "RENAULT Kangoo": 10
@@ -68,30 +68,30 @@
   },
   {
    "day": "2026-12-07",
-   "trips": 50,
+   "trips": 51,
    "reservations": 13,
    "trips_by_model": {
     "RENAULT Clio V": 25,
+    "DACIA Sandero": 11,
     "RENAULT Arkana": 11,
-    "DACIA Sandero": 10,
     "RENAULT Master": 2,
     "RENAULT Kangoo": 1,
     "DACIA Dokker": 1
    },
-   "avg_available": 74.4,
-   "reads": 677,
+   "avg_available": 74.3,
+   "reads": 687,
    "coverage_pct": 100.0
   }
  ],
  "periods": {
   "doba": {
    "days": 1,
-   "avg_trips_per_day": 50.0,
-   "avg_available": 74.4,
+   "avg_trips_per_day": 51.0,
+   "avg_available": 74.3,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 25.0,
+    "DACIA Sandero": 11.0,
     "RENAULT Arkana": 11.0,
-    "DACIA Sandero": 10.0,
     "RENAULT Master": 2.0,
     "RENAULT Kangoo": 1.0,
     "DACIA Dokker": 1.0
@@ -99,12 +99,12 @@
   },
   "tydzien": {
    "days": 4,
-   "avg_trips_per_day": 178.2,
+   "avg_trips_per_day": 178.5,
    "avg_available": 73.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 60.5,
     "RENAULT Arkana": 47.8,
-    "DACIA Sandero": 39.0,
+    "DACIA Sandero": 39.2,
     "RENAULT Master": 18.2,
     "DACIA Dokker": 9.5,
     "RENAULT Kangoo": 3.2
@@ -112,12 +112,12 @@
   },
   "miesiac": {
    "days": 4,
-   "avg_trips_per_day": 178.2,
+   "avg_trips_per_day": 178.5,
    "avg_available": 73.8,
    "avg_trips_per_day_by_model": {
     "RENAULT Clio V": 60.5,
     "RENAULT Arkana": 47.8,
-    "DACIA Sandero": 39.0,
+    "DACIA Sandero": 39.2,
     "RENAULT Master": 18.2,
     "DACIA Dokker": 9.5,
     "RENAULT Kangoo": 3.2
