@@ -26,19 +26,42 @@ jobs:
         with:
           ref: main
 
+      # The data lives in a private repository. The public one keeps only the code and the
+      # encrypted pages.
+      - uses: actions/checkout@v4
+        with:
+          repository: szymonslazak-rgb/traficar-dane
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: _data
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Install
+        run: pip install cryptography
+
       - name: Configure git
         run: |
-          git config user.name "traficar-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "traficar-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Runs once: copies the data that used to live in this repository into the private one.
+      - name: Move the existing data to the private repository
+        run: |
+          if [ ! -f _data/state.json ] && [ -f data/state.json ]; then
+            cp -r data/. _data/
+            git -C _data add -A
+            git -C _data commit -m "Move data from the public repository"
+            git -C _data push
+          fi
 
       # A failing test must not stop the map reads: that gap would cost hours of data.
       - name: Test detection
         continue-on-error: true
-        run: python -m unittest test_collector test_report
+        run: python -m unittest test_collector test_report test_protect
 
       - name: Read the map every minute
-        run: python traficar_collector.py --minutes 345 --git
+        env:
+          PAGE_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
+        run: python traficar_collector.py --minutes 345 --data _data --data-repo --git
