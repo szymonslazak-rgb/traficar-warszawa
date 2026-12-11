@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -33,6 +34,14 @@ EXTRA_CITIES = (
     ("poznan", "Poznań", "poznan", 4, datetime(2026, 12, 3, 0, 0, tzinfo=WARSAW)),
     ("wroclaw", "Wrocław", "wroclaw", 3, datetime(2026, 12, 3, 0, 0, tzinfo=WARSAW)),
 )
+HEX_RADIUS_M = 250
+CITY_ORIGINS = {
+    "warszawa": (52.2297, 21.0122),
+    "trojmiasto": (54.3520, 18.6466),
+    "krakow": (50.0647, 19.9450),
+    "poznan": (52.4064, 16.9252),
+    "wroclaw": (51.1079, 17.0385),
+}
 TEMPLATE = Path(__file__).with_name("report_template.html")
 LANGUAGES = {"pl": "index.html", "en": "en/index.html"}
 
@@ -104,7 +113,56 @@ def _day_files(root: Path, folder: str) -> set[str]:
     return {p.stem for p in (root / folder).glob("*.csv")}
 
 
-def build_data(root: Path, bolt: dict, now: datetime, compare_from: datetime | None = None) -> dict:
+def _cube_round(q: float, r: float) -> tuple[int, int]:
+    s = -q - r
+    rq, rr, rs = round(q), round(r), round(s)
+    dq, dr, ds = abs(rq - q), abs(rr - r), abs(rs - s)
+    if dq > dr and dq > ds:
+        rq = -rr - rs
+    elif dr > ds:
+        rr = -rq - rs
+    return rq, rr
+
+
+def _to_hex(lat: float, lng: float, origin: tuple[float, float]) -> tuple[int, int]:
+    """Flat-top hexagon of HEX_RADIUS_M, indexed in axial coordinates from a fixed city origin."""
+    lat0, lng0 = origin
+    x = (lng - lng0) * 111_320 * math.cos(math.radians(lat0))
+    y = (lat - lat0) * 110_540
+    q = (2 / 3 * x) / HEX_RADIUS_M
+    r = (-1 / 3 * x + math.sqrt(3) / 3 * y) / HEX_RADIUS_M
+    return _cube_round(q, r)
+
+
+def _hex_center(q: int, r: int, origin: tuple[float, float]) -> tuple[float, float]:
+    lat0, lng0 = origin
+    x = HEX_RADIUS_M * 1.5 * q
+    y = HEX_RADIUS_M * math.sqrt(3) * (r + q / 2)
+    return lat0 + y / 110_540, lng0 + x / (111_320 * math.cos(math.radians(lat0)))
+
+
+def heat_cells(root: Path, count_from: datetime, origin: tuple[float, float]) -> list[list]:
+    """Pickups (trip start) and dropoffs (trip end) per hexagon and per day: [lat, lng, {day: [pickups, dropoffs]}]."""
+    cells: dict[tuple[int, int], dict[str, list[int]]] = {}
+    for path in sorted((root / "trips").glob("*.csv")):
+        for trip in _rows(path):
+            if not is_order(trip) or _parse(trip["start_at"]) < count_from:
+                continue
+            for lat_key, lng_key, slot in (("start_lat", "start_lng", 0), ("end_lat", "end_lng", 1)):
+                lat, lng = trip.get(lat_key), trip.get(lng_key)
+                if not lat or not lng:
+                    continue
+                counts = cells.setdefault(_to_hex(float(lat), float(lng), origin), {})
+                counts.setdefault(path.stem, [0, 0])[slot] += 1
+    out = []
+    for (q, r), per_day in sorted(cells.items()):
+        lat, lng = _hex_center(q, r, origin)
+        out.append([round(lat, 6), round(lng, 6), dict(sorted(per_day.items()))])
+    return out
+
+
+def build_data(root: Path, bolt: dict, now: datetime, compare_from: datetime | None = None,
+               origin: tuple[float, float] = CITY_ORIGINS["warszawa"]) -> dict:
     compare_from = compare_from or COMPARE_FROM
     today = now.astimezone(WARSAW).date().isoformat()
     pending = pending_orders(root, now, compare_from)
@@ -185,16 +243,18 @@ def build_data(root: Path, bolt: dict, now: datetime, compare_from: datetime | N
         "bolt_latest_order": bolt.get("latest_order"),
         "bolt_fleet": bolt.get("fleet") or {},
         "errors": bolt.get("errors") or {},
+        "heat": heat_cells(root, count_from, origin),
+        "heat_radius_m": HEX_RADIUS_M,
     }
 
 
 def build_site(root: Path, bolt: dict, now: datetime) -> dict:
     """Warsaw alone as before, plus every other city that already has a data folder."""
-    warsaw = build_data(root, bolt, now)
+    warsaw = build_data(root, bolt, now, origin=CITY_ORIGINS["warszawa"])
     cities = {"warszawa": warsaw}
     for city_id, _name, folder, _zone, tracked_from in EXTRA_CITIES:
         if (root / folder).is_dir():
-            data = build_data(root / folder, {}, now, tracked_from)
+            data = build_data(root / folder, {}, now, tracked_from, CITY_ORIGINS[city_id])
             data["bolt_active"] = False
             cities[city_id] = data
     if len(cities) == 1:
