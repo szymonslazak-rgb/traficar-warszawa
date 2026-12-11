@@ -1,30 +1,39 @@
-"""Przebudowuje strone z danych zapisanych przez kolektor, bez czytania mapy."""
-import os
-import sys
-from datetime import datetime
-from pathlib import Path
-from zoneinfo import ZoneInfo
+name: Odswiez strone
 
-from bolt import BoltData
-from report import write_report
-from traficar_collector import git_push
+on:
+  workflow_dispatch:
 
-WARSAW = ZoneInfo("Europe/Warsaw")
+permissions:
+  contents: write
 
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
 
-def main() -> int:
-    data_root = Path(os.environ.get("DATA_ROOT", "_data"))
-    report = Path("docs/index.html")
-    password = os.environ.get("PAGE_PASSWORD") or None
-    if not password:
-        print("brak PAGE_PASSWORD: nie publikuje strony", file=sys.stderr)
-        return 1
-    now = datetime.now(WARSAW)
-    bolt = BoltData(data_root / "bolt.json")
-    write_report(data_root, report, bolt.snapshot(), now, password)
-    git_push([str(report.parent)], f"Traficar Warszawa {now:%Y-%m-%d %H:%M} · odswiezona strona")
-    return 0
+      - uses: actions/checkout@v4
+        with:
+          repository: szymonslazak-rgb/traficar-dane
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: _data
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-if __name__ == "__main__":
-    sys.exit(main())
+      - name: Install
+        run: pip install cryptography
+
+      - name: Configure git
+        run: |
+          git config --global user.name "traficar-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Build the page
+        env:
+          PAGE_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
+        run: python refresh_page.py
