@@ -7,11 +7,11 @@
 <style>
 :root {
   --bg: #f6f6f8; --card: #fff; --fg: #17171c; --muted: #61616d; --line: #e3e3ea;
-  --accent: #5b21b6; --accent-soft: #ede9fe; --accent-fg: #fff; --chip: #ececf2; --warn: #b45309; --strong: #f1effa;
+  --accent: #22a566; --accent-soft: #e7f8ef; --accent-fg: #fff; --chip: #ececf2; --warn: #b45309; --strong: #eefaf4;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #121216; --card: #1b1b21; --fg: #eeeef3; --muted: #9c9cab; --line: #2c2c36;
-    --accent: #8b5cf6; --accent-soft: #2a2340; --accent-fg: #fff; --chip: #23232b; --warn: #f59e0b; --strong: #25223a; }
+    --accent: #34d186; --accent-soft: #142c20; --accent-fg: #0b1f14; --chip: #23232b; --warn: #f59e0b; --strong: #172a20; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -57,7 +57,7 @@ section.block > .hint { margin-top: 4px; max-width: 760px; }
 .notes { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
 .heat-map { height: 480px; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); z-index: 0; }
 .heat-legend { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
-.heat-bar { width: 160px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, rgba(91,33,182,0.15), rgba(91,33,182,0.9)); }
+.heat-bar { width: 160px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #22c55e, #eab308 50%, #ef4444); }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -87,10 +87,11 @@ var STRINGS = {
     heatShow: "Pokaż",
     heatPickup: "Odbiory",
     heatDropoff: "Zwroty",
-    heatSummary: "W tym okresie: {0} odbiorów i {1} zwrotów w {2} heksach (promień {3} m).",
+    heatSummaryPickup: "W tym okresie: {0} odbiorów w {1} heksach (promień {2} m).",
+    heatSummaryDropoff: "W tym okresie: {0} zwrotów w {1} heksach (promień {2} m).",
     heatEmpty: "Brak przejazdów ze współrzędnymi w tym okresie. Dane zaczynają się zbierać od zmiany kolektora.",
     heatHint: "Każdy sześciokąt to obszar o promieniu {0} m. Odbiór to miejsce, z którego auto zostało wzięte (ostatnia pozycja na mapie), zwrot to miejsce, w którym wróciło. Liczone są tylko zamówienia.",
-    heatLegend: "Im ciemniejszy sześciokąt, tym więcej przejazdów. Kliknij sześciokąt, żeby zobaczyć liczby.",
+    heatLegend: "Od zielonego (mało) przez żółty do czerwonego (dużo). Kliknij sześciokąt, żeby zobaczyć liczbę.",
     heatLegendLow: "mniej",
     heatLegendHigh: "więcej",
     titleSuffix: "flota i zamówienia",
@@ -151,10 +152,11 @@ var STRINGS = {
     heatShow: "Show",
     heatPickup: "Pickups",
     heatDropoff: "Dropoffs",
-    heatSummary: "In this period: {0} pickups and {1} dropoffs in {2} hexagons (radius {3} m).",
+    heatSummaryPickup: "In this period: {0} pickups in {1} hexagons (radius {2} m).",
+    heatSummaryDropoff: "In this period: {0} dropoffs in {1} hexagons (radius {2} m).",
     heatEmpty: "No trips with coordinates in this period. Data starts collecting after the collector change.",
     heatHint: "Each hexagon is an area with a {0} m radius. A pickup is where the car was taken (its last position on the map), a dropoff is where it came back. Only orders are counted.",
-    heatLegend: "The darker the hexagon, the more trips. Click a hexagon to see the numbers.",
+    heatLegend: "From green (low) through yellow to red (high). Click a hexagon to see the count.",
     heatLegendLow: "fewer",
     heatLegendHigh: "more",
     titleSuffix: "fleet and orders",
@@ -579,14 +581,30 @@ function createCalc(D) {
       maxZoom: 19, attribution: "&copy; OpenStreetMap"
     }).addTo(heatMap);
     if (!cells.length) return;
+    function heatColor(t) {
+      var r, g, b;
+      if (t <= 0.5) {
+        var k = t * 2;
+        r = Math.round(34 + (234 - 34) * k);
+        g = Math.round(197 + (179 - 197) * k);
+        b = Math.round(94 + (8 - 94) * k);
+      } else {
+        var k = (t - 0.5) * 2;
+        r = Math.round(234 + (239 - 234) * k);
+        g = Math.round(179 + (68 - 179) * k);
+        b = Math.round(8 + (68 - 8) * k);
+      }
+      return "rgb(" + r + "," + g + "," + b + ")";
+    }
     var max = cells.reduce(function (m, c) { return Math.max(m, c.n); }, 0);
-    var color = st.mode === "dropoff" ? "#0e7490" : "#5b21b6";
+    var modeLabel = st.mode === "dropoff" ? T.heatDropoff : T.heatPickup;
     cells.forEach(function (c) {
-      var t = Math.sqrt(c.n / max);
+      var t = max > 0 ? Math.sqrt(c.n / max) : 0;
+      var color = heatColor(t);
       L.polygon(hexCorners(c.lat, c.lng), {
-        color: color, weight: 1, fillColor: color, fillOpacity: 0.12 + 0.78 * t
+        color: color, weight: 1, fillColor: color, fillOpacity: 0.35 + 0.45 * t
       }).bindTooltip(
-        esc(T.heatPickup) + ": " + c.p + " · " + esc(T.heatDropoff) + ": " + c.d
+        esc(modeLabel) + ": " + c.n
       ).addTo(heatMap);
     });
     heatMap.fitBounds(L.latLngBounds(cells.map(function (c) { return [c.lat, c.lng]; })), { padding: [24, 24], maxZoom: 14 });
@@ -594,13 +612,13 @@ function createCalc(D) {
 
   function heatBody() {
     var st = state.heat, cells = heatCells(st);
-    var pickups = cells.reduce(function (s, c) { return s + c.p; }, 0);
-    var dropoffs = cells.reduce(function (s, c) { return s + c.d; }, 0);
+    var total = cells.reduce(function (s, c) { return s + c.n; }, 0);
     var toggles = '<div class="row"><span class="small muted" style="align-self:center;margin-right:4px">' + T.heatShow + "</span>" +
       [["pickup", T.heatPickup], ["dropoff", T.heatDropoff]].map(function (m) {
         return '<button class="chip' + (st.mode === m[0] ? " on" : "") + '" data-scope="heat" data-heatmode="' + m[0] + '">' + m[1] + "</button>";
       }).join("") + "</div>";
-    var summary = '<p class="muted small">' + fill(T.heatSummary, fmt(pickups, 0), fmt(dropoffs, 0), fmt(cells.length, 0), D.heat_radius_m || 250) + "</p>";
+    var sumTpl = st.mode === "dropoff" ? T.heatSummaryDropoff : T.heatSummaryPickup;
+    var summary = '<p class="muted small">' + fill(sumTpl, fmt(total, 0), fmt(cells.length, 0), D.heat_radius_m || 250) + "</p>";
     var legend = '<div class="heat-legend"><span>' + T.heatLegendLow + '</span><span class="heat-bar"></span><span>' + T.heatLegendHigh + "</span><span>· " + T.heatLegend + "</span></div>";
     var map = '<div id="heat-map" class="heat-map"></div>' + (cells.length ? "" : '<div class="empty">' + T.heatEmpty + "</div>");
     var hint = '<p class="muted small">' + fill(T.heatHint, D.heat_radius_m || 250) + "</p>";
