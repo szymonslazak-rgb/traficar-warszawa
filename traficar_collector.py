@@ -38,6 +38,7 @@ RESERVATION_MAX_MIN = 20
 GAP_MIN = 3
 FORGET_AFTER = timedelta(days=7)
 SUMMARY_DAYS = 35
+PAGE_PUSH_EVERY_S = 6 * 60 * 60
 
 TRIP_FIELDS = [
     "car_id",
@@ -498,7 +499,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
 
-    def flush(now: datetime) -> None:
+    def flush(now: datetime, push_page: bool) -> None:
         for city in cities:
             city.store.save_detector(city.detector)
             city.registry.save()
@@ -518,11 +519,13 @@ def main() -> int:
             report_dir = str(Path(args.report).parent)
             if args.data_repo:
                 git_push(["."], message, cwd=args.data)
-                git_push([report_dir], message)
             else:
-                git_push([args.data, report_dir], message)
+                git_push([args.data], message)
+            if push_page:
+                git_push([report_dir], message)
 
     reads = 0
+    last_page_push = time.monotonic()
     while not stopping and time.monotonic() < deadline:
         started = time.monotonic()
         now = datetime.now(timezone.utc)
@@ -538,7 +541,10 @@ def main() -> int:
         bolt.poke(now)
         reads += 1
         if reads % args.save_every == 0:
-            flush(now)
+            due = time.monotonic() - last_page_push >= PAGE_PUSH_EVERY_S
+            flush(now, due)
+            if due:
+                last_page_push = time.monotonic()
 
         wait = args.interval - (time.monotonic() - started)
         while wait > 0 and not stopping and time.monotonic() < deadline:
@@ -546,7 +552,7 @@ def main() -> int:
             wait = args.interval - (time.monotonic() - started)
 
     bolt.join()
-    flush(datetime.now(timezone.utc))
+    flush(datetime.now(timezone.utc), True)
     return 0
 
 
