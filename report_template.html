@@ -55,7 +55,11 @@ tr:last-child td { border-bottom: 0; }
 section.block { scroll-margin-top: 12px; }
 section.block > .hint { margin-top: 4px; max-width: 760px; }
 .notes { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.heat-map { height: 480px; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); z-index: 0; }
+.heat-legend { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.heat-bar { width: 160px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, rgba(91,33,182,0.15), rgba(91,33,182,0.9)); }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <main>
@@ -69,15 +73,26 @@ section.block > .hint { margin-top: 4px; max-width: 760px; }
   <section class="block" id="fleet"></section>
   <section class="block" id="orders"></section>
   <section class="block" id="models"></section>
+  <section class="block" id="heat"></section>
   <p class="muted small" id="sources"></p>
 </main>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script id="data" type="application/json">__DATA__</script>
 
 <script id="calc">
 var STRINGS = {
   pl: {
     locale: "pl-PL",
+    heatShow: "Pokaż",
+    heatPickup: "Odbiory",
+    heatDropoff: "Zwroty",
+    heatSummary: "W tym okresie: {0} odbiorów i {1} zwrotów w {2} heksach (promień {3} m).",
+    heatEmpty: "Brak przejazdów ze współrzędnymi w tym okresie. Dane zaczynają się zbierać od zmiany kolektora.",
+    heatHint: "Każdy sześciokąt to obszar o promieniu {0} m. Odbiór to miejsce, z którego auto zostało wzięte (ostatnia pozycja na mapie), zwrot to miejsce, w którym wróciło. Liczone są tylko zamówienia.",
+    heatLegend: "Im ciemniejszy sześciokąt, tym więcej przejazdów. Kliknij sześciokąt, żeby zobaczyć liczby.",
+    heatLegendLow: "mniej",
+    heatLegendHigh: "więcej",
     titleSuffix: "flota i zamówienia",
     h1City: { warszawa: "Trafficar i Bolt w Warszawie", trojmiasto: "Trafficar w Trójmieście", krakow: "Trafficar w Krakowie", poznan: "Trafficar w Poznaniu", wroclaw: "Trafficar we Wrocławiu" },
     switchLabel: "English",
@@ -124,7 +139,7 @@ var STRINGS = {
     metaToday: " Dzisiejszy wiersz rośnie na bieżąco: Trafficar do {0}",
     metaBolt: ", Bolt do {0} (arkusz odświeża się co godzinę)",
     metaTail: ". Strona sama się przeładowuje co 5 minut.",
-    sectionTitles: { fleet: "Wielkość floty", orders: "Zamówienia i zamówienia na auto", models: "Zamówienia Trafficara według modelu" },
+    sectionTitles: { fleet: "Wielkość floty", orders: "Zamówienia i zamówienia na auto", models: "Zamówienia Trafficara według modelu", heat: "Mapa odbiorów i zwrotów" },
     sectionHints: {
       fleet: "Trafficar: auta carsharingowe w mieście, które widać na mapie danego dnia lub dobę wcześniej, oraz średnia liczba wolnych aut z odczytów. Bolt: stała flota 490 aut. Hulajnogi są pominięte.",
       orders: "Zamówienie Trafficara to każde zniknięcie auta z mapy trwające co najmniej 5 minut, bez względu na to, gdzie auto wróciło. Liczy się od chwili, gdy minęło 5 minut, także gdy auto jeszcze nie wróciło, w dniu startu. Od liczby dziennej odejmujemy 30 zniknięć na dobę na mycie i logistykę obsługi (proporcjonalnie w niepełnym dniu). Bolt to wszystkie zamówienia z arkusza rozpoczęte danego dnia, także trwające, bez anulowanych i nieudanych płatności. Na auto to zamówienia podzielone przez flotę z tego samego okresu.",
@@ -133,6 +148,15 @@ var STRINGS = {
   },
   en: {
     locale: "en-GB",
+    heatShow: "Show",
+    heatPickup: "Pickups",
+    heatDropoff: "Dropoffs",
+    heatSummary: "In this period: {0} pickups and {1} dropoffs in {2} hexagons (radius {3} m).",
+    heatEmpty: "No trips with coordinates in this period. Data starts collecting after the collector change.",
+    heatHint: "Each hexagon is an area with a {0} m radius. A pickup is where the car was taken (its last position on the map), a dropoff is where it came back. Only orders are counted.",
+    heatLegend: "The darker the hexagon, the more trips. Click a hexagon to see the numbers.",
+    heatLegendLow: "fewer",
+    heatLegendHigh: "more",
     titleSuffix: "fleet and orders",
     h1City: { warszawa: "Trafficar and Bolt in Warsaw", trojmiasto: "Trafficar in the Tri-City", krakow: "Trafficar in Krakow", poznan: "Trafficar in Poznan", wroclaw: "Trafficar in Wroclaw" },
     switchLabel: "Polski",
@@ -179,7 +203,7 @@ var STRINGS = {
     metaToday: " Today's row grows live: Traficar until {0}",
     metaBolt: ", Bolt until {0} (the sheet refreshes hourly)",
     metaTail: ". The page reloads every 5 minutes.",
-    sectionTitles: { fleet: "Fleet size", orders: "Orders and orders per car", models: "Traficar orders by model" },
+    sectionTitles: { fleet: "Fleet size", orders: "Orders and orders per car", models: "Traficar orders by model", heat: "Map of pickups and dropoffs" },
     sectionHints: {
       fleet: "Traficar: car-sharing cars in the city visible on the map on a given day or the day before, plus the average number of free cars from readings. Bolt: fixed fleet of 490 cars. Scooters are excluded.",
       orders: "A Traficar order is every disappearance of a car from the map lasting at least 5 minutes, wherever the car came back. It counts from the moment 5 minutes have passed, including cars that have not yet returned, on the day the rental started. From each day's count we subtract 30 disappearances per day for washing and fleet service (proportionally on an incomplete day). A Bolt order is every order in the sheet started that day, including ongoing ones, excluding cancelled orders and failed payments. Per car means orders divided by the fleet over the same period.",
@@ -382,14 +406,14 @@ function createCalc(D) {
   useCity(CITY);
 
   var BY = [["day", T.by.day], ["week", T.by.week], ["month", T.by.month]];
-  var SECTIONS = ["fleet", "orders", "models"];
-  var WITH_BY = { fleet: true, orders: true, models: false };
+  var SECTIONS = ["fleet", "orders", "models", "heat"];
+  var WITH_BY = { fleet: true, orders: true, models: false, heat: false };
 
   var state, initial;
   function resetState() {
     initial = presets.filter(function (p) { return p.id === "14"; })[0];
     state = { global: { preset: "14", from: initial.from, to: initial.to, by: "day" } };
-    SECTIONS.forEach(function (id) { state[id] = { preset: "14", from: initial.from, to: initial.to, by: "day" }; });
+    SECTIONS.forEach(function (id) { state[id] = { preset: "14", from: initial.from, to: initial.to, by: "day", mode: "pickup" }; });
   }
   resetState();
 
@@ -516,10 +540,80 @@ function createCalc(D) {
     return { note: r.from > r.to ? rangeNote(r) : '<p class="muted small">' + fill(T.showing, day(r.from), day(r.to)) + " " + basis + "</p>", table: table };
   }
 
-  var BODIES = { fleet: fleetBody, orders: ordersBody, models: modelsBody };
+  var CITY_CENTER = {
+    warszawa: [52.2297, 21.0122], trojmiasto: [54.352, 18.6466], krakow: [50.0647, 19.945],
+    poznan: [52.4064, 16.9252], wroclaw: [51.1079, 17.0385]
+  };
+  var heatMap = null;
+
+  function heatCells(st) {
+    var idx = st.mode === "dropoff" ? 1 : 0, out = [];
+    (D.heat || []).forEach(function (cell) {
+      var n = 0, p = 0, d = 0;
+      Object.keys(cell[2]).forEach(function (day) {
+        if (day < st.from || day > st.to) return;
+        p += cell[2][day][0]; d += cell[2][day][1];
+      });
+      n = idx === 1 ? d : p;
+      if (n > 0) out.push({ lat: cell[0], lng: cell[1], n: n, p: p, d: d });
+    });
+    return out;
+  }
+
+  function hexCorners(lat, lng) {
+    var R = D.heat_radius_m || 250, out = [], cosLat = Math.cos(lat * Math.PI / 180);
+    for (var i = 0; i < 6; i++) {
+      var a = Math.PI / 180 * 60 * i;
+      out.push([lat + R * Math.sin(a) / 110540, lng + R * Math.cos(a) / (111320 * cosLat)]);
+    }
+    return out;
+  }
+
+  function drawHeat() {
+    if (heatMap) { heatMap.remove(); heatMap = null; }
+    var el = document.getElementById("heat-map");
+    if (!el || typeof L === "undefined") return;
+    var st = state.heat, cells = heatCells(st), center = CITY_CENTER[CITY] || CITY_CENTER.warszawa;
+    heatMap = L.map(el, { scrollWheelZoom: false }).setView(center, 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: "&copy; OpenStreetMap"
+    }).addTo(heatMap);
+    if (!cells.length) return;
+    var max = cells.reduce(function (m, c) { return Math.max(m, c.n); }, 0);
+    var color = st.mode === "dropoff" ? "#0e7490" : "#5b21b6";
+    cells.forEach(function (c) {
+      var t = Math.sqrt(c.n / max);
+      L.polygon(hexCorners(c.lat, c.lng), {
+        color: color, weight: 1, fillColor: color, fillOpacity: 0.12 + 0.78 * t
+      }).bindTooltip(
+        esc(T.heatPickup) + ": " + c.p + " · " + esc(T.heatDropoff) + ": " + c.d
+      ).addTo(heatMap);
+    });
+    heatMap.fitBounds(L.latLngBounds(cells.map(function (c) { return [c.lat, c.lng]; })), { padding: [24, 24], maxZoom: 14 });
+  }
+
+  function heatBody() {
+    var st = state.heat, cells = heatCells(st);
+    var pickups = cells.reduce(function (s, c) { return s + c.p; }, 0);
+    var dropoffs = cells.reduce(function (s, c) { return s + c.d; }, 0);
+    var toggles = '<div class="row"><span class="small muted" style="align-self:center;margin-right:4px">' + T.heatShow + "</span>" +
+      [["pickup", T.heatPickup], ["dropoff", T.heatDropoff]].map(function (m) {
+        return '<button class="chip' + (st.mode === m[0] ? " on" : "") + '" data-scope="heat" data-heatmode="' + m[0] + '">' + m[1] + "</button>";
+      }).join("") + "</div>";
+    var summary = '<p class="muted small">' + fill(T.heatSummary, fmt(pickups, 0), fmt(dropoffs, 0), fmt(cells.length, 0), D.heat_radius_m || 250) + "</p>";
+    var legend = '<div class="heat-legend"><span>' + T.heatLegendLow + '</span><span class="heat-bar"></span><span>' + T.heatLegendHigh + "</span><span>· " + T.heatLegend + "</span></div>";
+    var map = '<div id="heat-map" class="heat-map"></div>' + (cells.length ? "" : '<div class="empty">' + T.heatEmpty + "</div>");
+    var hint = '<p class="muted small">' + fill(T.heatHint, D.heat_radius_m || 250) + "</p>";
+    var range = '<p class="muted small">' + fill(T.showing, day(st.from), day(st.to)) + "</p>";
+    return { note: toggles + hint + range + summary + legend, table: map };
+  }
+
+  var BODIES = { fleet: fleetBody, orders: ordersBody, models: modelsBody, heat: heatBody };
 
   function renderSection(id) {
-    document.getElementById(id).innerHTML = shell(id, T.sectionTitles[id], T.sectionHints[id], WITH_BY[id], BODIES[id]());
+    if (id === "heat" && heatMap) { heatMap.remove(); heatMap = null; }
+    document.getElementById(id).innerHTML = shell(id, T.sectionTitles[id], T.sectionHints[id] || "", WITH_BY[id], BODIES[id]());
+    if (id === "heat") drawHeat();
   }
   function renderHeader() {
     var title = T.h1City[CITY] || T.h1City.warszawa;
@@ -557,6 +651,8 @@ function createCalc(D) {
       apply(scope, { preset: p.id, from: p.from, to: p.to });
     } else if (el.dataset.by) {
       apply(scope, { by: el.dataset.by });
+    } else if (el.dataset.heatmode) {
+      apply(scope, { mode: el.dataset.heatmode });
     }
   });
   document.addEventListener("change", function (e) {
