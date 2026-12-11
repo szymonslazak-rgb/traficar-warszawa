@@ -87,11 +87,11 @@ var STRINGS = {
     heatShow: "Pokaż",
     heatPickup: "Odbiory",
     heatDropoff: "Zwroty",
-    heatSummaryPickup: "W tym okresie: {0} odbiorów w {1} heksach (promień {2} m).",
-    heatSummaryDropoff: "W tym okresie: {0} zwrotów w {1} heksach (promień {2} m).",
+    heatSummaryPickup: "W tym okresie: {0} odbiorów w {1} strefach siatki (krok {2} m).",
+    heatSummaryDropoff: "W tym okresie: {0} zwrotów w {1} strefach siatki (krok {2} m).",
     heatEmpty: "Brak przejazdów ze współrzędnymi w tym okresie. Dane zaczynają się zbierać od zmiany kolektora.",
-    heatHint: "Każdy sześciokąt to obszar o promieniu {0} m. Odbiór to miejsce, z którego auto zostało wzięte (ostatnia pozycja na mapie), zwrot to miejsce, w którym wróciło. Liczone są tylko zamówienia.",
-    heatLegend: "Od zielonego (mało) przez żółty do czerwonego (dużo). Kliknij sześciokąt, żeby zobaczyć liczbę.",
+    heatHint: "Każde kółko to oczko siatki (promień {0} m). Wielkość i kolor kółka pokazują natężenie przejazdów. Odbiór to miejsce wzięcia auta, zwrot to miejsce oddania.",
+    heatLegend: "Od małego zielonego kółka (mało) do dużego czerwonego (dużo). Najedź na kółko, żeby zobaczyć liczbę.",
     heatLegendLow: "mniej",
     heatLegendHigh: "więcej",
     titleSuffix: "flota i zamówienia",
@@ -152,11 +152,11 @@ var STRINGS = {
     heatShow: "Show",
     heatPickup: "Pickups",
     heatDropoff: "Dropoffs",
-    heatSummaryPickup: "In this period: {0} pickups in {1} hexagons (radius {2} m).",
-    heatSummaryDropoff: "In this period: {0} dropoffs in {1} hexagons (radius {2} m).",
+    heatSummaryPickup: "In this period: {0} pickups in {1} grid cells ({2} m radius).",
+    heatSummaryDropoff: "In this period: {0} dropoffs in {1} grid cells ({2} m radius).",
     heatEmpty: "No trips with coordinates in this period. Data starts collecting after the collector change.",
-    heatHint: "Each hexagon is an area with a {0} m radius. A pickup is where the car was taken (its last position on the map), a dropoff is where it came back. Only orders are counted.",
-    heatLegend: "From green (low) through yellow to red (high). Click a hexagon to see the count.",
+    heatHint: "Each circle represents a grid cell ({0} m radius). Circle size and color show trip density. A pickup is where the car was taken, a dropoff is where it came back.",
+    heatLegend: "From small green circle (low) to large red circle (high). Hover a circle to see the count.",
     heatLegendLow: "fewer",
     heatLegendHigh: "more",
     titleSuffix: "fleet and orders",
@@ -598,11 +598,13 @@ function createCalc(D) {
     }
     var max = cells.reduce(function (m, c) { return Math.max(m, c.n); }, 0);
     var modeLabel = st.mode === "dropoff" ? T.heatDropoff : T.heatPickup;
-    cells.forEach(function (c) {
+    var baseR = D.heat_radius_m || 250;
+    cells.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (c) {
       var t = max > 0 ? Math.sqrt(c.n / max) : 0;
       var color = heatColor(t);
-      L.polygon(hexCorners(c.lat, c.lng), {
-        color: color, weight: 1, fillColor: color, fillOpacity: 0.35 + 0.45 * t
+      var radius = Math.round(baseR * (0.28 + 1.22 * t));
+      L.circle([c.lat, c.lng], {
+        radius: radius, color: color, weight: 2, opacity: 0.9, fillColor: color, fillOpacity: 0.25
       }).bindTooltip(
         esc(modeLabel) + ": " + c.n
       ).addTo(heatMap);
