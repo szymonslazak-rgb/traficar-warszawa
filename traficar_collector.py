@@ -53,6 +53,10 @@ TRIP_FIELDS = [
     "range_end",
     "kind",
     "note",
+    "start_lat",
+    "start_lng",
+    "end_lat",
+    "end_lng",
 ]
 READ_FIELDS = ["taken_at", "available", "ok"]
 
@@ -259,6 +263,10 @@ class Detector:
             "range_end": after.range_km,
             "kind": kind,
             "note": note,
+            "start_lat": round(before.lat, 6),
+            "start_lng": round(before.lng, 6),
+            "end_lat": round(after.lat, 6),
+            "end_lng": round(after.lng, 6),
         }
 
     def to_json(self) -> dict:
@@ -299,9 +307,23 @@ class Store:
         if not rows:
             return
         path = self.root / folder / f"{day}.csv"
+        if path.exists():
+            with path.open("r", newline="", encoding="utf-8") as handle:
+                reader = csv.DictReader(handle)
+                existing_fields = reader.fieldnames or []
+                if existing_fields != fields:
+                    existing_rows = list(reader)
+                    tmp = path.with_suffix(".tmp")
+                    with tmp.open("w", newline="", encoding="utf-8") as out:
+                        writer = csv.DictWriter(out, fieldnames=fields, extrasaction="ignore")
+                        writer.writeheader()
+                        writer.writerows(existing_rows)
+                        writer.writerows(rows)
+                    tmp.replace(path)
+                    return
         new = not path.exists()
         with path.open("a", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
             if new:
                 writer.writeheader()
             writer.writerows(rows)
